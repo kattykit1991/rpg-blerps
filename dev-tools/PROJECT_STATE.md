@@ -17,7 +17,7 @@ Das aktuelle Ziel / die aktuelle Stage.
 Nicht die komplette Projektvision – dafür gibt es PROJECT_START.md.
 -->
 
-- …
+- Der lokale Clean-Restart-Savepoint schließt die Einrichtungsphase ab. Die bestätigte Lernroute beginnt mit Quest Journal.
 
 ---
 
@@ -33,9 +33,11 @@ Konkrete technische Details nur dann hier festhalten, wenn sie für das Verstän
 des aktuellen Zustands wirklich wichtig sind.
 -->
 
-- …
-- …
-- …
+- `feature/clean-restart` baut auf `393035e6460c1289b5e6848ea9136b02ec43c778` auf und erhält die drei bisherigen Commits. Der lokale Tag `archive/arena-pre-restart` markiert diesen historischen Arena-Stand.
+- Die private Sicherung vor der Git-Anbindung umfasst 88 Arbeitsdateien. Der SHA-256-Abgleich unmittelbar nach dem Mixed Reset bestätigte alle Arbeitsdateien bytegleich.
+- Die einzige Projektdatei für die .NET-10-CLI trägt auch in Git die Schreibweise `RpgBlerps.csproj`. Zur Abschlussprüfung lief `dotnet build RpgBlerps.csproj --no-restore` mit SDK `10.0.404`, 0 Buildwarnungen und 0 Fehlern. Vor dem Build meldete die CLI Hinweise zu `CSSM_ModuleLoad()` und zur Workload-Verifizierung. `dotnet run --project RpgBlerps.csproj --no-build` gab `Hello, World!` aus. Beide Befehle endeten mit Exitcode 0.
+- Die Learning Library dokumentiert die bestätigte Lernroute, die übrigen Kandidaten und die getrennten Lern- und Implementierungsstände. Die öffentlichen Projektdokumente sind eigenständig lesbar. Die private Bibliothek verweist auf sie.
+- Die Learning Library und der Handoff werden lokal geführt. Der Git-Ausschluss aller 41 Paketdateien wurde für den Savepoint geprüft.
 
 ---
 
@@ -48,7 +50,7 @@ Möglichst konkret, damit Future-Kat nicht erst wieder herausfinden muss,
 wo sie anfangen wollte.
 -->
 
-- …
+- Die bestätigte flexible Reihenfolge ist **Quest Journal – File I/O**, **Bestiary – JSON Serialisation** und danach **AHK Adventurer Ledger – Budget Tracker**, aufbauend auf den weiteren Unterrichtsinhalten. Als Nächstes die WBS-Originalaufgabe für Quest Journal mit der Adaption abgleichen und daraus Anforderungen und Bauschritte ableiten.
 
 ---
 
@@ -62,7 +64,7 @@ Technische Mikrodetails dürfen direkt im Code kommentiert oder – wenn sie nur
 zwischengespeichert werden sollen – in NOTES.md geparkt werden.
 -->
 
-- Keine bekannten Probleme.
+- Der vollständige inhaltliche Abgleich der Learning Library mit den WBS-Originalaufgaben steht aus.
 
 ---
 
@@ -75,7 +77,8 @@ Hier dürfen die „OH UND MAN KÖNNTE NOCH—“-Blerps sicher geparkt werden,
 ohne den aktuellen Build zu entführen.
 -->
 
-- …
+- **Kampfarena** als mögliche spätere Erweiterung. Die Gültigkeit der alten Arena-Anforderungen ist ungeklärt.
+- **Godot** als späterer Lernschritt zur technischen Vorbereitung auf *Pulse of Athera*.
 
 ---
 
@@ -88,7 +91,7 @@ Kein Grund, den aktuellen Flow zu unterbrechen.
 Hier landet technischer oder struktureller Cleanup, der gerade nicht wichtig genug ist.
 -->
 
-- …
+- Keine Aufgaben vorgemerkt.
 
 ---
 
@@ -106,7 +109,9 @@ Nicht jedes technische Detail konservieren:
 - Ist es wichtig, um den aktuellen Projektstand richtig zu verstehen? → hier.
 -->
 
-- …
+- Der [bisherige Projektstand](https://github.com/kattykit1991/rpg-blerps/tree/393035e6460c1289b5e6848ea9136b02ec43c778) enthält die Arena-Konzepte, Anforderungen und Bauroute.
+- Die Learning Library fasst LMS-Aufgaben zusammen und hält bestätigte Adaptionen und Kandidaten fest. Maßgeblich sind die WBS-Originalaufgaben. Die technischen Lernziele und offiziellen Functional Requirements bleiben erhalten. Aus früheren Übungen entstehen keine rückwirkenden Pflichtaufgaben.
+- Die bestätigten WBS-Rahmenbedingungen stehen in [PROJECT_START.md](PROJECT_START.md). Der Kurs bestimmt die Modulreihenfolge und die technischen Lernziele.
 
 ---
 

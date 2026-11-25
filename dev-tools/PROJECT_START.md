@@ -5,19 +5,15 @@
 > Der kurze Startpunkt für DAS DING™.
 > Hier wird geklärt, was ich bauen will, warum ich es bauen will und was für das aktuelle Ziel erstmal draußen bleibt.
 
+**Offizieller Neustart am 25.11.2026**
+
 ---
 
 ## 💡 THE THING™
 
 **Was baue ich?**
 
-Ein rundenbasiertes C#-Konsolen-RPG namens **rpg-blerps**, inspiriert von meinem früheren Python-Abenteuer **„Der Frost in Ader 4-B“**.
-
-Das Spiel ist in meiner Fantasy-Welt **Aeth'Veara** angesiedelt, genauer gesagt in Eklésia, im Handwerkerviertel „Die Unteren Tiegel“.
-
-Die Spielergruppe tritt gegen Gegner wie Rost-Nager und defekte Scutter an.
-
-Das Projekt verbindet eine überschaubare RPG-Kampfarena mit den Grundlagen objektorientierter Programmierung.
+RPG Blerps ist ein wachsendes, modulares RPG-Lernprojekt, das meine Software-Engineering-Weiterbildung an der **WBS CODING SCHOOL** begleitet. Es beginnt als CLI-Anwendung mit C# und .NET 10. **EAvA** bildet die thematische Grundlage.
 
 ---
 
@@ -25,23 +21,9 @@ Das Projekt verbindet eine überschaubare RPG-Kampfarena mit den Grundlagen obje
 
 **Warum will oder muss ich das bauen?**
 
-Das Projekt ist eine freiwillige Übung im Rahmen meiner Software-Engineering-Weiterbildung bei der WBS CODING SCHOOL.
+Ich möchte die Kursinhalte Schritt für Schritt in meinem eigenen Projekt anwenden und verstehen. Die tatsächlichen Kursaufgaben bestimmen die Module. Die technischen Lernziele jeder Aufgabe bleiben vollständig erhalten. Beispieldaten, Szenarien und Anwendungsfälle darf ich an RPG Blerps und EAvA anpassen.
 
-Ich möchte die Grundlagen der objektorientierten Programmierung in C# praktisch anwenden und besser verstehen:
-
-- Klassen und Objekte
-- Kapselung (Encapsulation)
-- Vererbung (Inheritance)
-- Polymorphismus (Polymorphism)
-- Abstrakte Klassen und Methoden
-- Interfaces
-- Listen und Schleifen
-
-Statt ein beliebiges Beispielprojekt zu entwickeln, verwende ich meine eigene Fantasy-Welt und ein bereits existierendes Python-Abenteuer als kreative Grundlage.
-
-Langfristig könnten die dabei entwickelten Konzepte und Spielmechaniken auch für mein eigenes RPG-Projekt **„EAvA – Pulse of Athera“** interessant sein.
-
-Das Lernprojekt bleibt jedoch zunächst unabhängig davon.
+Nach ausdrücklicher Absprache mit meinem Instructor Renke darf ich das zweite Solo-Projekt als **AHK Adventurer Ledger** in RPG Blerps integrieren. Langfristig möchte ich mit RPG Blerps auch Godot lernen und mich technisch auf mein größeres RPG **Pulse of Athera** vorbereiten.
 
 ---
 
@@ -49,63 +31,11 @@ Das Lernprojekt bleibt jedoch zunächst unabhängig davon.
 
 **Was ist das aktuelle Ziel, das ich erreichen will?**
 
-Eine funktionsfähige, rundenbasierte C#-Kampfarena, die die Anforderungen der WBS-Übungsaufgabe erfüllt.
+Ich richte einen überschaubaren Ausgangspunkt für die ersten CLI-Lernmodule ein. Sobald die Originalaufgaben vorliegen, konkretisiere ich die Module im [Build Guide](PROJECT_BUILD_GUIDE.md).
 
-### Charaktere
-
-- Eine abstrakte Basisklasse `Character`
-- Eigenschaften wie `Name`, `Health` und `MaxHealth`
-- Methoden für Angriffe, Schaden und Heilung
-- Mindestens drei abgeleitete Charakterklassen mit unterschiedlichen Angriffen
-- Ein Interface für Heilfähigkeiten
-
-Die drei spielbaren Charakterklassen orientieren sich an meinem Python-Abenteuer:
-
-- **Aegis-Ritter** – Nahkampf und Verteidigung
-- **Aether-Evokator** – Magische Angriffe
-- **Chronik-Schatten** – Schnelle und präzise Angriffe
-
-### Kampfsystem
-
-- Zwei gegnerische Gruppen mit jeweils mindestens zwei Charakteren
-- Speicherung der Gruppen in `List<Character>`
-- Rundenbasierter Kampfablauf
-- Unterschiedliche Angriffe durch Polymorphismus
-- Zufallsbasierter Schaden
-- Heilfähigkeiten
-- Anzeige der aktuellen Charakterwerte
-- Überprüfung, ob Charaktere noch leben
-- Ermittlung der Siegergruppe
-
-### Konsolenbedienung
-
-- Verständliche Textausgaben
-- Auswahlmöglichkeiten über Konsoleneingaben
-- Prüfung ungültiger Eingaben
-- Übersichtliche Darstellung des Kampfverlaufs
-
-### Projektorganisation
-
-- C#-Konsolenprojekt mit .NET
-- Klassen im Ordner `Models`
-- Versionsverwaltung mit Git und GitHub
-- Änderungen an `main` ausschließlich über Pull Requests
-- README mit Projektbeschreibung und Anleitung
-- UML-Klassendiagramm
-
-### Definition of Done
-
-DAS DING TUT DINGE™, wenn:
-
-1. Das Konsolenprogramm startet.
-2. Zwei Gruppen mit unterschiedlichen Charakteren gegeneinander kämpfen.
-3. Angriffe und Heilung funktionieren.
-4. Lebenspunkte korrekt aktualisiert werden.
-5. Besiegte Charaktere nicht weiterkämpfen.
-6. Das Spiel eine Siegergruppe ermittelt.
-7. Ungültige Eingaben das Programm nicht zum Absturz bringen.
-8. Die grundlegenden OOP-Anforderungen erfüllt sind.
-9. README und UML-Diagramm vorhanden sind.
+- Aktiver Arbeitsordner ist `09_EAvA-RPG-Blerps` mit `RpgBlerps.csproj`.
+- Das bestehende GitHub-Repository `kattykit1991/rpg-blerps` wird mit seiner vollständigen bisherigen Historie weiterverwendet. Den tatsächlichen Migrationsstand hält das [Savegame](PROJECT_STATE.md) fest.
+- Die vorhandenen KAT DEV TOOLS v1.0.0 bleiben der Rahmen für die Projektarbeit.
 
 ---
 
@@ -113,27 +43,14 @@ DAS DING TUT DINGE™, wenn:
 
 **Was gehört ausdrücklich noch nicht zum aktuellen Ziel?**
 
-Das Projekt soll zunächst eine überschaubare Lernübung bleiben.
+<!-- Ideen dürfen existieren. Sie müssen nur nicht alle JETZT gebaut werden.
+NOT NOW bedeutet nicht NEVER – der Scope darf später bewusst erweitert werden. -->
 
-Folgende Ideen gehören deshalb noch nicht zum aktuellen Umfang:
+Der Umfang wächst mit den bestätigten Kursmodulen. Eine vollständige Feature-Roadmap bleibt daher bewusst offen.
 
-- Vollständige Umsetzung des Python-Abenteuers
-- Umfangreiche Dialoge und verzweigte Quests
-- Erkundbare Spielwelt
-- Grafische Benutzeroberfläche
-- Pixelart und Animationen
-- Inventar- und Ausrüstungssystem
-- Erfahrungspunkte und Levelsystem
-- Komplexe Fähigkeiten- und Magiesysteme
-- Speichersystem
-- Integration in Godot
-- Direkte Einbindung in „EAvA – Pulse of Athera“
-
-Die spätere Wiederverwendung von Konzepten oder Code bleibt ausdrücklich möglich.
-
-**NOT NOW bedeutet nicht NEVER.**
+Die frühere Kampfarena bleibt als historische Lern- und Konzeptreferenz erhalten. Sie ist eine mögliche spätere Erweiterung. Die Umsetzung in Godot gehört ebenfalls zu einem späteren Lernabschnitt.
 
 ---
 
-> 👻 Part of **KAT · DEV TOOLS** · katcoded.de
+> 👻 Part of **KAT · DEV TOOLS** · katcoded.de  
 > See `DEV_TOOLS_README.md` for information about this toolkit.

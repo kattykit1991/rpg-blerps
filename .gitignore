@@ -10,3 +10,9 @@ obj/
 
 # macOS
 .DS_Store
+
+# Private Learning Library and integration handoff
+/docs/learning/
+/docs/learning/lms/
+/docs/learning/adaptations/
+/CODEX_HANDOFF.md
