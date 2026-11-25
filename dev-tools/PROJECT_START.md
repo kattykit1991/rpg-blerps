@@ -21,7 +21,7 @@ RPG Blerps ist ein wachsendes, modulares RPG-Lernprojekt, das meine Software-Eng
 
 **Warum will oder muss ich das bauen?**
 
-Ich möchte die Kursinhalte Schritt für Schritt in meinem eigenen Projekt anwenden und verstehen. Die tatsächlichen Kursaufgaben bestimmen die Module. Die technischen Lernziele jeder Aufgabe bleiben vollständig erhalten. Beispieldaten, Szenarien und Anwendungsfälle darf ich an RPG Blerps und EAvA anpassen.
+Ich möchte mein RPG in C# entwickeln und dabei lernen. Welche Spielsysteme entstehen, ergibt sich aus dem Abenteuer. Die Learning Library hält passende Unterrichtsthemen und Anforderungen bereit. Wenn ich eine Kursaufgabe einbinde, bleiben ihre technischen Lernziele erhalten.
 
 Nach ausdrücklicher Absprache mit meinem Instructor Renke darf ich das zweite Solo-Projekt als **AHK Adventurer Ledger** in RPG Blerps integrieren. Langfristig möchte ich mit RPG Blerps auch Godot lernen und mich technisch auf mein größeres RPG **Pulse of Athera** vorbereiten.
 
@@ -31,7 +31,7 @@ Nach ausdrücklicher Absprache mit meinem Instructor Renke darf ich das zweite S
 
 **Was ist das aktuelle Ziel, das ich erreichen will?**
 
-Ich richte einen überschaubaren Ausgangspunkt für die ersten CLI-Lernmodule ein. Sobald die Originalaufgaben vorliegen, konkretisiere ich die Module im [Build Guide](PROJECT_BUILD_GUIDE.md).
+Ich beginne mit meinem früheren Python-Konsolenabenteuer „Der Frost in Ader 4-B“. Der [Build Guide](PROJECT_BUILD_GUIDE.md) hält den Umfang der Portierung fest.
 
 - Aktiver Arbeitsordner ist `09_EAvA-RPG-Blerps` mit `RpgBlerps.csproj`.
 - Das bestehende GitHub-Repository `kattykit1991/rpg-blerps` wird mit seiner vollständigen bisherigen Historie weiterverwendet. Den tatsächlichen Migrationsstand hält das [Savegame](PROJECT_STATE.md) fest.
@@ -46,7 +46,7 @@ Ich richte einen überschaubaren Ausgangspunkt für die ersten CLI-Lernmodule ei
 <!-- Ideen dürfen existieren. Sie müssen nur nicht alle JETZT gebaut werden.
 NOT NOW bedeutet nicht NEVER – der Scope darf später bewusst erweitert werden. -->
 
-Der Umfang wächst mit den bestätigten Kursmodulen. Eine vollständige Feature-Roadmap bleibt daher bewusst offen.
+Der Umfang wächst mit dem Spiel. Eine vollständige Feature-Roadmap bleibt bewusst offen.
 
 Die frühere Kampfarena bleibt als historische Lern- und Konzeptreferenz erhalten. Sie ist eine mögliche spätere Erweiterung. Die Umsetzung in Godot gehört ebenfalls zu einem späteren Lernabschnitt.
 

@@ -6,7 +6,7 @@
 
 ## ✨ About
 
-I'm building RPG Blerps one module at a time as I work through my course. **EAvA** provides the setting for the examples, scenarios, and use cases. Each module keeps the technical learning goals of the original course assignment.
+I'm building an RPG set in **EAvA** and learning C# as the game grows. It starts with a port of my earlier Python text adventure, *Der Frost in Ader 4-B*. I apply course topics as the game needs them and retain the original learning goals of each assignment.
 
 ## 🛠️ Tech
 
@@ -24,9 +24,7 @@ dotnet run --project RpgBlerps.csproj --no-restore
 
 ## 📍 Status
 
-The current CLI scaffold prints `Hello, World!`.
-
-The confirmed learning route starts with **Quest Journal** (File I/O), then **Bestiary** (JSON Serialisation). **AHK Adventurer Ledger** (budget tracking) follows as the course progresses. The order is flexible, and the original assignments define the technical scope.
+Choose **1 – Neues Abenteuer** to play the opening of *Der Frost in Ader 4-B*, including character creation and the choices in Hanno's cellar. The original playable section ends there. **0 – Spiel verlassen** exits the game. The continue option is a placeholder.
 
 ## 🌌 Looking ahead
 

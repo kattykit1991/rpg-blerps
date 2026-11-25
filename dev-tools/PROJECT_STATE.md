@@ -17,7 +17,7 @@ Das aktuelle Ziel / die aktuelle Stage.
 Nicht die komplette Projektvision – dafür gibt es PROJECT_START.md.
 -->
 
-- Der lokale Clean-Restart-Savepoint schließt die Einrichtungsphase ab. Die bestätigte Lernroute beginnt mit Quest Journal.
+- RPG Blerps wächst aus Kats Python-Konsolenabenteuer „Der Frost in Ader 4-B“. Der spielbare Legacy-Port bildet den offiziellen Savepoint. Die Game-Design- und Scope-Planung steht noch aus.
 
 ---
 
@@ -33,11 +33,11 @@ Konkrete technische Details nur dann hier festhalten, wenn sie für das Verstän
 des aktuellen Zustands wirklich wichtig sind.
 -->
 
-- `feature/clean-restart` baut auf `393035e6460c1289b5e6848ea9136b02ec43c778` auf und erhält die drei bisherigen Commits. Der lokale Tag `archive/arena-pre-restart` markiert diesen historischen Arena-Stand.
-- Die private Sicherung vor der Git-Anbindung umfasst 88 Arbeitsdateien. Der SHA-256-Abgleich unmittelbar nach dem Mixed Reset bestätigte alle Arbeitsdateien bytegleich.
-- Die einzige Projektdatei für die .NET-10-CLI trägt auch in Git die Schreibweise `RpgBlerps.csproj`. Zur Abschlussprüfung lief `dotnet build RpgBlerps.csproj --no-restore` mit SDK `10.0.404`, 0 Buildwarnungen und 0 Fehlern. Vor dem Build meldete die CLI Hinweise zu `CSSM_ModuleLoad()` und zur Workload-Verifizierung. `dotnet run --project RpgBlerps.csproj --no-build` gab `Hello, World!` aus. Beide Befehle endeten mit Exitcode 0.
+- `feature/clean-restart` enthält den Einrichtungs-Savepoint `ca07dc4`. Der lokale Tag `archive/arena-pre-restart` markiert den historischen Arena-Stand.
+- Das Titelmenü startet den Port mit `1`. Eklésia-Intro, Charaktererstellung mit drei Pfaden, Hannos Auftrag und alle drei Kellerentscheidungen sind spielbar. Nach dem Abenteuer geht es zurück ins Titelmenü. Fortsetzen ist ein Platzhalter.
+- Die .NET-10-CLI wurde erfolgreich gebaut und mit `dotnet run` gestartet. Neun Eingabefolgen wurden mit dem Python-Original verglichen. Die vorhandene Textänderung in Hannos Beschreibung wurde beim Vergleich berücksichtigt. Titelmenü und Eingabeende wurden zusätzlich geprüft.
 - Die Learning Library dokumentiert die bestätigte Lernroute, die übrigen Kandidaten und die getrennten Lern- und Implementierungsstände. Die öffentlichen Projektdokumente sind eigenständig lesbar. Die private Bibliothek verweist auf sie.
-- Die Learning Library und der Handoff werden lokal geführt. Der Git-Ausschluss aller 41 Paketdateien wurde für den Savepoint geprüft.
+- Die Learning Library bleibt lokal und privat. Die Portierungsübersicht hält die Zuordnungen, Platzhalter und Abweichungen für den Wiedereinstieg fest.
 
 ---
 
@@ -50,7 +50,7 @@ Möglichst konkret, damit Future-Kat nicht erst wieder herausfinden muss,
 wo sie anfangen wollte.
 -->
 
-- Die bestätigte flexible Reihenfolge ist **Quest Journal – File I/O**, **Bestiary – JSON Serialisation** und danach **AHK Adventurer Ledger – Budget Tracker**, aufbauend auf den weiteren Unterrichtsinhalten. Als Nächstes die WBS-Originalaufgabe für Quest Journal mit der Adaption abgleichen und daraus Anforderungen und Bauschritte ableiten.
+- Den Legacy Port gemeinsam durchsehen. Die nächste Erweiterung ergibt sich aus dem Bedarf des RPGs. Quest Journal, Bestiary und AHK Adventurer Ledger bleiben bestätigte Adaptionen ohne feste Entwicklungsreihenfolge.
 
 ---
 
@@ -64,6 +64,7 @@ Technische Mikrodetails dürfen direkt im Code kommentiert oder – wenn sie nur
 zwischengespeichert werden sollen – in NOTES.md geparkt werden.
 -->
 
+- Wartungsschacht, Dampf-Krypten, Kampf und Rückkehr sind im Python-Original leere Platzhalter. Ungültige Antworten bei Hanno beenden den Abschnitt wie dort ohne Rückmeldung.
 - Der vollständige inhaltliche Abgleich der Learning Library mit den WBS-Originalaufgaben steht aus.
 
 ---
@@ -111,7 +112,7 @@ Nicht jedes technische Detail konservieren:
 
 - Der [bisherige Projektstand](https://github.com/kattykit1991/rpg-blerps/tree/393035e6460c1289b5e6848ea9136b02ec43c778) enthält die Arena-Konzepte, Anforderungen und Bauroute.
 - Die Learning Library fasst LMS-Aufgaben zusammen und hält bestätigte Adaptionen und Kandidaten fest. Maßgeblich sind die WBS-Originalaufgaben. Die technischen Lernziele und offiziellen Functional Requirements bleiben erhalten. Aus früheren Übungen entstehen keine rückwirkenden Pflichtaufgaben.
-- Die bestätigten WBS-Rahmenbedingungen stehen in [PROJECT_START.md](PROJECT_START.md). Der Kurs bestimmt die Modulreihenfolge und die technischen Lernziele.
+- Die bestätigten WBS-Rahmenbedingungen stehen in [PROJECT_START.md](PROJECT_START.md). Die Learning Library dient als Werkzeugkasten. Der Python Legacy Port überträgt eigene frühere Projektarbeit. Der LMS-Status bleibt davon unberührt.
 
 ---
 

@@ -22,7 +22,7 @@ Falls eine Aufgabenstellung bereits Requirements oder IDs (z. B. FR001) vorgibt:
 
 ### Aktive Kursanforderungen
 
-Die technischen Lernziele und offiziellen Functional Requirements der jeweiligen WBS-Originalaufgabe gelten vollständig. Beispieldaten, Szenarien und Anwendungsfälle dürfen an RPG Blerps und EAvA angepasst werden. Die bestätigten Adaptionen und die Lernreihenfolge stehen im [PROJECT_BUILD_GUIDE.md](PROJECT_BUILD_GUIDE.md).
+Wenn eine Kursaufgabe in RPG Blerps eingebunden wird, gelten ihre technischen Lernziele und offiziellen Functional Requirements vollständig. Beispieldaten, Szenarien und Anwendungsfälle dürfen an RPG Blerps und EAvA angepasst werden. Der Python Legacy Port überträgt Kats eigene frühere Arbeit. Daraus entstehen keine neuen LMS-Anforderungen oder rückwirkenden Pflichtaufgaben. [PROJECT_BUILD_GUIDE.md](PROJECT_BUILD_GUIDE.md)
 
 Die Learning Library enthält strukturierte LMS-Referenzen und Adaptionen für die lokale Arbeit. Der vollständige inhaltliche Abgleich mit den Originalaufgaben steht aus. Bei der lokalen Zuordnung bleiben Originalformulierungen und IDs erhalten. Solo-Projekt-IDs führen ihr jeweiliges Projektpräfix. Jede erfasste Anforderung erhält getrennte Umsetzungs- und Review-Status.
 

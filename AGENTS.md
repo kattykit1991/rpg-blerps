@@ -312,7 +312,7 @@ Default: COPY & KEEP. 👻
 
 - Kat is the primary developer. The agent supports her with learning, understanding the code, planning, debugging, and verification.
 - Kat completes the implementation of course assignments herself. The agent offers explanations, hints, focused examples, and code review.
-- Preserve the technical learning goals of each assignment. They take priority over additional game features.
-- Base each new module on a confirmed course assignment.
+- Build game systems around what the RPG needs. Use the private Learning Library as a reference when a relevant course topic comes up.
+- Preserve the official requirements and technical learning goals whenever a course assignment is integrated. The legacy port transfers Kat's earlier work.
 - Keep the architecture simple and readable. Add structure when the current module needs it.
 - Implement features when they become part of the approved module's scope. Keep later ideas in the project documentation until then.

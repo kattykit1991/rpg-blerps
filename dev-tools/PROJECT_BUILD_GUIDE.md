@@ -22,37 +22,21 @@ Tipp: Die automatisch erzeugten Markdown-Anker einmal in der verwendeten Preview
 besonders bei Emojis, Sonderzeichen oder ungewöhnlichen Überschriften.
 -->
 
-- [STAGE 01 · Quest Journal](#stage-01--quest-journal) – File I/O
-- [STAGE 02 · Bestiary](#stage-02--bestiary) – JSON Serialisation
-- [STAGE 03 · AHK Adventurer Ledger](#stage-03--ahk-adventurer-ledger) – Budget Tracker
+- [Python Legacy Port](#python-legacy-port)
 
-Die drei Adaptionen sind bestätigt. Die Reihenfolge dient als flexible Lernorientierung. Das AHK Adventurer Ledger baut auf den weiteren Unterrichtsinhalten auf. Weitere Adaptionen bleiben Kandidaten. Aus bereits behandelten LMS-Aufgaben entstehen keine rückwirkenden Pflichtaufgaben.
+RPG Blerps wächst aus dem bestehenden Python-Abenteuer. Der Bedarf des Spiels bestimmt, welches System als Nächstes entsteht. Die Learning Library dient als Werkzeugkasten, Lernreferenz und Anforderungsübersicht. Quest Journal, Bestiary und AHK Adventurer Ledger bleiben bestätigte Adaptionen ohne feste Entwicklungsreihenfolge. Aus bereits behandelten LMS-Aufgaben entstehen keine rückwirkenden Pflichtaufgaben.
 
-Die konkreten Bauschritte und prüfbaren Ergebnisse werden pro Modul anhand der WBS-Originalaufgabe ausgearbeitet. [PROJECT_REQUIREMENTS.md](PROJECT_REQUIREMENTS.md)
+Bei eingebundenen Kursaufgaben ergeben sich die technischen Anforderungen aus der jeweiligen WBS-Originalaufgabe. [PROJECT_REQUIREMENTS.md](PROJECT_REQUIREMENTS.md)
 
 ---
 
-## STAGE 01 · Quest Journal
+## Python Legacy Port
 
 ### 🎯 ZIEL
 
-File I/O am Beispiel eines Quest Journals üben.
+Den spielbaren Teil von „Der Frost in Ader 4-B“ aus Kats eigenem Python-Konsolencode übernehmen. Der Port umfasst Titelmenü, Einführung, Charaktererstellung, Hannos Auftrag und die Kellerentscheidungen.
 
----
-
-## STAGE 02 · Bestiary
-
-### 🎯 ZIEL
-
-JSON Serialisation am Beispiel eines Bestiary üben.
-
----
-
-## STAGE 03 · AHK Adventurer Ledger
-
-### 🎯 ZIEL
-
-Die technischen Lernziele des zweiten Solo-Projekts zur Budgetverwaltung am Beispiel eines AHK Adventurer Ledgers umsetzen.
+Die vier leeren Szenenfunktionen bleiben als Platzhalter vermerkt. Die Übertragung gilt als eigener Projektstand. Die LMS-Aufgaben behalten ihren bisherigen Status.
 
 ---
 
