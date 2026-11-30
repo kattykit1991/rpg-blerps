@@ -89,9 +89,9 @@ dotnet run
 - [x] Private Learning Library auf Git-Tracking überprüfen.
 - [x] Minimalen Neustart committen.
 - [x] Neustart auf den bestehenden Feature-Branch pushen.
-- [ ] Überprüfen, ob main geschützt ist.
-- [ ] Clean-Restart-Branch per Pull Request in main übernehmen.
-- [ ] Zukünftige Entwicklung über Feature-Branches durchführen.
+- [x] Überprüfen, ob main geschützt ist.
+- [x] Clean-Restart-Branch per Pull Request in main übernehmen.
+- [x] Zukünftige Entwicklung über Feature-Branches durchführen.
 
 #### 🧱 DAFÜR BRAUCHST DU
 
@@ -116,18 +116,18 @@ Neue Features beginnen auf Grundlage des aktuellen, stabilen Entwicklungsstands.
 - [x] AGENTS.md auf die Master-Vorlage zurückführen.
 - [x] PROJECT_START.md anpassen.
 - [x] PROJECT_REQUIREMENTS.md ausfüllen.
-- [ ] PROJECT_BUILD_GUIDE.md übernehmen.
-- [ ] PROJECT_TESTING.md vorbereiten.
-- [ ] PROJECT_STATE.md aktualisieren.
-- [ ] README.md an den Neustart anpassen.
+- [x] PROJECT_BUILD_GUIDE.md übernehmen.
+- [x] PROJECT_TESTING.md vorbereiten.
+- [x] PROJECT_STATE.md aktualisieren.
+- [x] README.md an den Neustart anpassen.
 
 ## ✅ FERTIG, WENN
 
 - [x] Der vorherige Entwicklungsstand sicher erhalten ist.
 - [x] Das neue Projekt ohne Kompilierungsfehler startet.
 - [x] Die minimale Anwendung auf GitHub gesichert ist.
-- [ ] Die Dev Tools den tatsächlichen Neustart beschreiben.
-- [ ] Ein geschützter stabiler main-Branch als Grundlage für weitere Features vorhanden ist.
+- [x] Die Dev Tools den tatsächlichen Neustart beschreiben.
+- [x] Ein geschützter stabiler main-Branch als Grundlage für weitere Features vorhanden ist.
 
 ---
 
@@ -143,11 +143,11 @@ Bezug: UI001, UI002, UI005.
 
 ### 1 · Titelbildschirm gestalten
 
-- [ ] Titel des Spiels anzeigen.
-- [ ] Einen passenden Untertitel anzeigen.
-- [ ] Einen einfachen Rahmen aus Textzeichen gestalten.
-- [ ] Erste passende Konsolenfarben ausprobieren.
-- [ ] Titelanzeige in eine eigene Methode auslagern, wenn es übersichtlicher wird.
+- [x] Titel des Spiels anzeigen.
+- [x] Einen passenden Untertitel anzeigen.
+- [x] Einen einfachen Rahmen aus Textzeichen gestalten.
+- [x] Erste passende Konsolenfarben ausprobieren.
+- [x] Titelanzeige in eine eigene Methode auslagern, wenn es übersichtlicher wird.
 
 #### 🧱 DAFÜR BRAUCHST DU
 
@@ -170,12 +170,12 @@ Ein Zeichen kann mehrfach wiederholt werden, um horizontale Linien zu erzeugen.
 
 ### 2 · Menüoptionen vorbereiten
 
-- [ ] Festlegen, welche Optionen das Hauptmenü enthält.
-- [ ] Einen Einstieg für ein neues Abenteuer vorsehen.
-- [ ] Einen späteren Einstieg zum Laden eines Spielstands vorsehen.
-- [ ] Eine Möglichkeit zum Beenden des Spiels vorsehen.
-- [ ] Die Menüoptionen in einer geeigneten Collection speichern.
-- [ ] Die Optionen im Terminal ausgeben.
+- [x] Festlegen, welche Optionen das Hauptmenü enthält.
+- [x] Einen Einstieg für ein neues Abenteuer vorsehen.
+- [x] Einen späteren Einstieg zum Laden eines Spielstands vorsehen.
+- [x] Eine Möglichkeit zum Beenden des Spiels vorsehen.
+- [x] Die Menüoptionen in einer geeigneten Collection speichern.
+- [x] Die Optionen im Terminal ausgeben.
 
 Noch nicht implementierte Optionen dürfen sichtbar als nicht verfügbar gekennzeichnet werden.
 
