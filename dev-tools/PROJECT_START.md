@@ -5,7 +5,7 @@
 > Der kurze Startpunkt für DAS DING™.
 > Hier wird geklärt, was ich bauen will, warum ich es bauen will und was für das aktuelle Ziel erstmal draußen bleibt.
 
-**Offizieller Neustart am 25.11.2026**
+**Offizieller Neustart am 30.11.2026**
 
 ---
 
@@ -13,7 +13,11 @@
 
 **Was baue ich?**
 
-RPG Blerps ist ein wachsendes, modulares RPG-Lernprojekt, das meine Software-Engineering-Weiterbildung an der **WBS CODING SCHOOL** begleitet. Es beginnt als CLI-Anwendung mit C# und .NET 10. **EAvA** bildet die thematische Grundlage.
+RPG Blerps ist ein wachsendes, modulares RPG-Lernprojekt, das meine Software-Engineering-Weiterbildung an der **WBS CODING SCHOOL** begleitet.
+
+Ich entwickle ein eigenes Terminal-RPG mit C# und .NET 10 innerhalb meines Fantasy-Universums **EAvA**. Der erste Schauplatz ist Eklésia mit seinen Werkhöfen und Handwerkergassen.
+
+Das RPG soll eine durchgängige grafische Terminaloberfläche erhalten, innerhalb derer sich Erkundung, Dialoge und Spielmechaniken natürlich miteinander verbinden.
 
 ---
 
@@ -21,9 +25,17 @@ RPG Blerps ist ein wachsendes, modulares RPG-Lernprojekt, das meine Software-Eng
 
 **Warum will oder muss ich das bauen?**
 
-Ich möchte mein RPG in C# entwickeln und dabei lernen. Welche Spielsysteme entstehen, ergibt sich aus dem Abenteuer. Die Learning Library hält passende Unterrichtsthemen und Anforderungen bereit. Wenn ich eine Kursaufgabe einbinde, bleiben ihre technischen Lernziele erhalten.
+Ich möchte mein eigenes RPG entwickeln und dabei C# lernen, verstehen und selbstständig anwenden.
 
-Nach ausdrücklicher Absprache mit meinem Instructor Renke darf ich das zweite Solo-Projekt als **AHK Adventurer Ledger** in RPG Blerps integrieren. Langfristig möchte ich mit RPG Blerps auch Godot lernen und mich technisch auf mein größeres RPG **Pulse of Athera** vorbereiten.
+Anstatt für jede Kursaufgabe ein separates Übungsprojekt zu erstellen, möchte ich die technischen Lernziele innerhalb eines zusammenhängenden Spiels praktisch umsetzen.
+
+**Wir entwickeln ein RPG und lernen dabei C#. Wir entwickeln keine Sammlung von C#-Übungen mit RPG-Dekoration.**
+
+Die private Learning Library hält passende Unterrichtsthemen, technische Anforderungen und EAvA-Adaptionen bereit. Bei der Integration von Kursaufgaben bleiben deren verpflichtende technische Lernziele erhalten.
+
+Nach ausdrücklicher Absprache mit meinem Instructor Renke darf ich das zweite Solo-Projekt, den Budget Tracker, als **AHK Adventurer Ledger** in RPG Blerps integrieren.
+
+Langfristig möchte ich mit RPG Blerps auch Godot lernen und mich technisch auf mein größeres RPG **Pulse of Athera** vorbereiten.
 
 ---
 
@@ -31,11 +43,23 @@ Nach ausdrücklicher Absprache mit meinem Instructor Renke darf ich das zweite S
 
 **Was ist das aktuelle Ziel, das ich erreichen will?**
 
-Ich beginne mit meinem früheren Python-Konsolenabenteuer „Der Frost in Ader 4-B“. Der [Build Guide](PROJECT_BUILD_GUIDE.md) hält den Umfang der Portierung fest.
+Ich entwickle RPG Blerps aus einer minimalen, funktionsfähigen C#-Projektgrundlage schrittweise selbst.
 
-- Aktiver Arbeitsordner ist `09_EAvA-RPG-Blerps` mit `RpgBlerps.csproj`.
-- Das bestehende GitHub-Repository `kattykit1991/rpg-blerps` wird mit seiner vollständigen bisherigen Historie weiterverwendet. Den tatsächlichen Migrationsstand hält das [Savegame](PROJECT_STATE.md) fest.
+Dabei stehen mein persönliches Programmierverständnis, nachvollziehbarer Code und die Freude an der Entwicklung im Vordergrund.
+
+- Spielmechaniken entstehen schrittweise und werden von mir selbst entwickelt, verstanden und getestet.
+- Die grafische Terminaloberfläche wächst gemeinsam mit den Spielmechaniken.
+- Prototype 002 – Eklésia Visual Lab dient als bestätigte visuelle und technische Referenz.
+- Das ursprüngliche Abenteuer „Der Frost in Ader 4-B“ bleibt als erzählerische Grundlage erhalten.
+- Frühere Implementierungen und technische Prototypen bleiben außerhalb des aktiven Projekts als Referenzen gesichert.
+- Die private Learning Library bleibt vollständig erhalten und dient als Grundlage für die Integration der WBS-Lernaufgaben.
+- Der aktive Arbeitsordner ist `09_EAvA-RPG-Blerps` mit `RpgBlerps.csproj`.
+- Das bestehende GitHub-Repository `kattykit1991/rpg-blerps` wird mit seiner vollständigen bisherigen Historie weiterverwendet.
 - Die vorhandenen KAT DEV TOOLS v1.0.0 bleiben der Rahmen für die Projektarbeit.
+
+Die konkrete Entwicklungsreihenfolge wird im [Build Guide](PROJECT_BUILD_GUIDE.md) festgehalten.
+
+Den tatsächlichen Entwicklungsstand hält das [Savegame](PROJECT_STATE.md) fest.
 
 ---
 
@@ -46,9 +70,19 @@ Ich beginne mit meinem früheren Python-Konsolenabenteuer „Der Frost in Ader 4
 <!-- Ideen dürfen existieren. Sie müssen nur nicht alle JETZT gebaut werden.
 NOT NOW bedeutet nicht NEVER – der Scope darf später bewusst erweitert werden. -->
 
-Der Umfang wächst mit dem Spiel. Eine vollständige Feature-Roadmap bleibt bewusst offen.
+- Eine vollständige Feature-Roadmap für das gesamte RPG.
+- Die sofortige Umsetzung sämtlicher bisheriger C#-Kursaufgaben.
+- Eine vollständige grafische Terminaloberfläche von Anfang an.
+- Isolierte Lehrhallen, Übungsmenüs oder künstliche Demonstrationsbereiche.
+- Eine umfangreiche Architektur für noch nicht benötigte Spielsysteme.
+- Die Erweiterung der Spielwelt über den aktuellen Entwicklungsbedarf hinaus.
+- Eine Umsetzung in Godot.
 
-Die frühere Kampfarena bleibt als historische Lern- und Konzeptreferenz erhalten. Sie ist eine mögliche spätere Erweiterung. Die Umsetzung in Godot gehört ebenfalls zu einem späteren Lernabschnitt.
+Die frühere Kampfarena bleibt als historische Lern- und Konzeptreferenz erhalten und ist eine mögliche spätere Erweiterung.
+
+Der Umfang wächst bewusst mit dem Spiel und meinem eigenen Verständnis.
+
+Brainblerps dürfen existieren, ohne automatisch zu Entwicklungsaufgaben zu werden.
 
 ---
 
