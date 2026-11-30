@@ -25,6 +25,20 @@ Tests dürfen jederzeit ergänzt werden:
 Die Testfälle dürfen in einfacher Alltagssprache beschrieben werden.
 Codex kann sie bei der Durchführung technisch präzisieren.
 
+### Aktueller Prüfkontext
+
+RPG Blerps wurde am 30.11.2026 auf eine minimale C#-Projektgrundlage zurückgeführt.
+
+Testergebnisse vor diesem Clean Restart beziehen sich ausschließlich auf die früheren Implementierungen.
+
+Sie sind keine Nachweise für funktionierende Spielmechaniken im aktuellen Projekt.
+
+Historische Testfälle bleiben nachvollziehbar. Weiterhin relevante Tests werden vor einer erneuten Durchführung an den aktuellen Projektumfang angepasst.
+
+Neue Testfälle entstehen passend zur Entwicklungsreihenfolge aus PROJECT_BUILD_GUIDE.md.
+
+Die vollständigen technischen Pflichtanforderungen der eingebundenen WBS-Aufgaben werden anhand der jeweiligen Originalaufgaben geprüft.
+
 <!--
 Wenn ein Test zu einer Anforderung aus PROJECT_REQUIREMENTS.md gehört,
 kann deren ID angegeben werden, z. B. FR001.
@@ -41,9 +55,104 @@ Die Platzhalterzeile unten durch echte Tests ersetzen oder entfernen.
 
 ## 📋 TEST CASES
 
-| ID   | Added by | Test                       | Expected Result       | Status |
-| ---- | -------- | -------------------------- | --------------------- | ------ |
-| T001 | KAT      | [Was soll geprüft werden?] | [Was soll passieren?] | Open   |
+### 🌱 Stage 01 · Projektgrundlage
+
+| ID   | Added by | Test                             | Expected Result                                               | Status |
+| ---- | -------- | -------------------------------- | ------------------------------------------------------------- | ------ |
+| T007 | KAT      | Minimales C#-Projekt kompilieren | Das aktive Projekt lässt sich erfolgreich kompilieren.        | Passed |
+| T008 | KAT      | Minimales C#-Projekt starten     | Das Programm zeigt die Begrüßung „Willkommen in Eklésia!“ an. | Passed |
+
+### 🎮 Stage 02 · Hauptmenü
+
+| ID   | Added by | Test                                  | Expected Result                                                    | Status |
+| ---- | -------- | ------------------------------------- | ------------------------------------------------------------------ | ------ |
+| T009 | KAT      | Hauptmenü starten (UI001)             | Beim Programmstart erscheint das gestaltete Hauptmenü.             | Open   |
+| T010 | KAT      | Menü mit Pfeiltasten bedienen (UI005) | Die Auswahl lässt sich bewegen und ist eindeutig sichtbar.         | Open   |
+| T011 | KAT      | Auswahlgrenzen überprüfen             | Die Auswahl kann keinen ungültigen Menüindex erreichen.            | Open   |
+| T012 | KAT      | Auswahl mit Enter bestätigen          | Die ausgewählte Aktion wird ausgeführt.                            | Open   |
+| T013 | KAT      | Nicht verfügbare Menüoption auswählen | Das Spiel reagiert verständlich und stürzt nicht ab.               | Open   |
+| T014 | KAT      | Unbekannte Tasteneingabe              | Die Eingabe verursacht keinen Absturz und keine unerlaubte Aktion. | Open   |
+| T015 | KAT      | Spiel über Hauptmenü beenden          | Das Programm wird regulär beendet.                                 | Open   |
+
+### 🧙 Stage 03 · Charaktererstellung
+
+| ID   | Added by | Test                                             | Expected Result                                                              | Status |
+| ---- | -------- | ------------------------------------------------ | ---------------------------------------------------------------------------- | ------ |
+| T016 | KAT      | Charakter mit gültigem Namen erstellen (CHAR001) | Der eingegebene Name wird übernommen.                                        | Open   |
+| T017 | KAT      | Leeren Charakternamen eingeben                   | Ein leerer Name wird nicht akzeptiert.                                       | Open   |
+| T018 | KAT      | Abenteuerpfad auswählen (CHAR002, CHAR004)       | Der ausgewählte Pfad erhält die vorgesehenen Startwerte.                     | Open   |
+| T019 | KAT      | Ungültige Pfadauswahl                            | Es wird kein ungültiger Charakter erstellt.                                  | Open   |
+| T020 | KAT      | Lebenspunkte verändern                           | Lebenspunkte bleiben innerhalb des erlaubten Wertebereichs.                  | Open   |
+| T021 | KAT      | Erfahrung sammeln und Level aufsteigen (CHAR005) | Erfahrung und Level werden nach der festgelegten Regel korrekt aktualisiert. | Open   |
+
+### 🪙 Stage 04 · AHK Adventurer Ledger
+
+| ID   | Added by | Test                                                 | Expected Result                                                                                          | Status |
+| ---- | -------- | ---------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | ------ |
+| T022 | KAT      | Bargeld und Kontoguthaben verwalten (ECO001, ECO004) | Beide Geldbestände werden getrennt geführt.                                                              | Open   |
+| T023 | KAT      | Gültigen Betrag einzahlen (ECO005)                   | Bargeld sinkt, Kontoguthaben steigt um denselben Betrag.                                                 | Open   |
+| T024 | KAT      | Gültigen Betrag abheben (ECO005)                     | Kontoguthaben sinkt, Bargeld steigt um denselben Betrag.                                                 | Open   |
+| T025 | KAT      | Ungültigen Betrag übertragen                         | Null und negative Beträge werden abgelehnt.                                                              | Open   |
+| T026 | KAT      | Mehr Geld übertragen als vorhanden                   | Die Übertragung wird abgelehnt und beide Geldbestände bleiben unverändert.                               | Open   |
+| T027 | KAT      | Gesamtvermögen nach Geldübertragung prüfen           | Das Gesamtvermögen bleibt unverändert.                                                                   | Open   |
+| T028 | KAT      | Einnahme erfassen (ECO006)                           | Eine gültige Einnahme wird entsprechend der festgelegten Finanzlogik erfasst.                            | Open   |
+| T029 | KAT      | Ausgabe erfassen (ECO006)                            | Eine gültige Ausgabe wird entsprechend der festgelegten Finanzlogik erfasst.                             | Open   |
+| T030 | KAT      | Ungültigen Transaktionsbetrag erfassen               | Null und negative Transaktionsbeträge werden abgelehnt.                                                  | Open   |
+| T031 | KAT      | Transaktion anhand ihrer ID entfernen                | Die vorgesehene Transaktion wird entsprechend den Originalanforderungen entfernt.                        | Open   |
+| T032 | KAT      | Finanzübersicht berechnen (ECO007)                   | Einnahmen, Ausgaben und Saldo werden korrekt berechnet.                                                  | Open   |
+| T033 | KAT      | Transaktionen nach Datumsbereich filtern             | Nur die zum gewählten Zeitraum gehörenden Transaktionen werden berücksichtigt.                           | Open   |
+| T034 | KAT      | Interne Geldübertragung auswerten                    | Die Übertragung wird nicht fälschlicherweise als Änderung des Gesamtvermögens gewertet.                  | Open   |
+| T035 | KAT      | Transaktionen als JSON speichern                     | Die Daten werden im vorgeschriebenen Tagesdateiformat gespeichert.                                       | Open   |
+| T036 | KAT      | Gespeicherte Transaktionen erneut laden              | Die gespeicherten Daten stehen nach einem Programmneustart zur Verfügung.                                | Open   |
+| T037 | KAT      | Fehlende Speicherdatei behandeln                     | Das Programm reagiert kontrolliert und verständlich.                                                     | Open   |
+| T038 | KAT      | Fehlerhafte JSON-Datei behandeln                     | Das Programm behandelt den Fehler, ohne unkontrolliert abzustürzen.                                      | Open   |
+| T039 | KAT      | Erfolgreiche Transaktion und Event prüfen            | TransactionAdded wird erst nach erfolgreicher Speicherung ausgelöst.                                     | Open   |
+| T040 | KAT      | Fehlgeschlagene Speicherung prüfen                   | Es wird kein erfolgreicher Speichervorgang und kein erfolgreicher TransactionAdded-Vorgang vorgetäuscht. | Open   |
+| T041 | KAT      | LoggerService überprüfen                             | Erfolgreiche Transaktionen werden entsprechend der Originalanforderungen protokolliert.                  | Open   |
+| T042 | KAT      | Vollständige SOLO-02-Anforderungsprüfung (ECO008)    | Sämtliche verpflichtenden Functional Requirements des Budget Trackers sind erfüllt und überprüft.        | Open   |
+
+Die Testfälle für das AHK Adventurer Ledger bilden einen ersten Prüfplan.
+
+Sie ersetzen nicht die vollständigen Functional Requirements von SOLO-02.
+
+Weitere Testfälle werden nach Prüfung der Originalaufgabe ergänzt.
+
+### 📦 Historische Testfälle
+
+Die folgenden Testfälle stammen aus dem Entwicklungsstand vor dem Clean Restart.
+
+Ihre bisherigen Ergebnisse gelten nicht für das aktuelle Projekt.
+
+| ID   | Added by | Test                                                  | Expected Result                                                                                           | Status        |
+| ---- | -------- | ----------------------------------------------------- | --------------------------------------------------------------------------------------------------------- | ------------- |
+| T002 | CODEX    | Werkhof im macOS-Pseudoterminal                       | Charaktererstellung, Bewegung, Kollision, Türen, Dialog, Truhe, PLÖPP und Rückkehr funktionieren.         | Retest Needed |
+| T005 | CODEX    | Werkhof visuell im integrierten VS-Code-Terminal      | Darstellung und Größenwechsel im Zielterminal sind nutzbar.                                               | Manual Check  |
+| T006 | CODEX    | Zusammenhängende Spielsitzung im macOS-Pseudoterminal | Dieselbe Figur erreicht alle vorgesehenen Orte, behält ihren Zustand und kann zum Titelmenü zurückkehren. | Retest Needed |
+
+T005 kann erst sinnvoll durchgeführt werden, wenn die neue Terminal-Spieloberfläche vorhanden ist.
+
+T002 und T006 werden vor ihrer erneuten Durchführung an den aktuellen Spielumfang angepasst.
+
+T003 und T004 gehören zu historischen Lehrhallen-, Legacy- und Lab-Implementierungen. Sie sind nicht Bestandteil des aktiven Prüfplans.
+
+Historisch vergebene Test-IDs bleiben reserviert und werden nicht erneut vergeben.
+
+### Weitere Entwicklungsstages
+
+Testfälle für die folgenden Bereiche werden während ihrer Entwicklung ergänzt:
+
+- Stage 05 · Terminaloberfläche
+- Stage 06 · Spielwelt und Bewegung
+- Stage 07 · Inventar und Ausrüstung
+- Stage 08 · PLÖPP
+- Stage 09 · Handel
+- Stage 10 · Dialoge und Quests
+- Stage 11 · Kampf
+- Stage 12 · Speichern und Laden
+- Stage 13 · Der Frost in Ader 4-B
+- Stage 14 · Feinschliff
+
+Automatisierte Unit Tests werden ergänzt, sobald geeignete Spielmechaniken und die entsprechenden technischen Grundlagen vorhanden sind.
 
 <!--
 TESTFÄLLE
@@ -106,6 +215,45 @@ Hier dokumentieren Kat oder Codex die Ergebnisse ausgeführter Tests.
 
 Erfolgreiche Tests brauchen meist nur einen kurzen Nachweis.
 Bei Fehlern sollen die Informationen zum Nachvollziehen und Reproduzieren ausreichen.
+
+### T007 · Projekt kompilieren
+
+- Geprüft am: 30.11.2026
+- Durchgeführt von: KAT
+- Methode: Manuelle Build-Prüfung
+- Ausführung: `dotnet build`
+- Beobachtet: Das minimale C#-Projekt wurde erfolgreich kompiliert.
+- Ergebnis: Passed
+
+### T008 · Projekt starten
+
+- Geprüft am: 30.11.2026
+- Durchgeführt von: KAT
+- Methode: Manueller Programmstart
+- Ausführung: `dotnet run`
+- Beobachtet: Das Programm zeigte „Willkommen in Eklésia!“ an.
+- Ergebnis: Passed
+
+### Historische Ergebnisse vor dem Clean Restart
+
+Die nachfolgenden Ergebnisse stammen aus dem früheren Entwicklungsstand.
+
+Sie werden als historische Nachweise erhalten und dürfen nicht als erfolgreiche Prüfungen der aktuellen Anwendung gewertet werden.
+
+#### Frühere Learning Foundation · 26.11.2026 · CODEX
+
+- T002: Geskriptete Tastenfolgen im macOS-Pseudoterminal mit 80×24 und 55×19 Zellen. Geprüft wurden leere Namenseingabe, ungültige Pfadwahl, die tatsächlichen Pfadwerte, WASD/Pfeile, blockierte und geöffnete Tür, PLÖPP in der Tür, beide Dialoge, einmalige Truhe, Ausgang und Esc.
+- T003 (historisch): Lehrhalle und ihre Vorführungen wurden im früheren Stand geprüft. Der Spielablauf enthält diese Menüs nach der Integration nicht mehr.
+- T004: Neun Legacy-Transkripte stimmten mit dem Python-Vergleich einschließlich der bestehenden Hanno-Textrevision überein. Beide unveränderten Labs liefen im Pseudoterminal. `dotnet build --no-restore --disable-build-servers` meldete 0 Warnungen und 0 Fehler.
+- T005: Die tatsächliche Darstellung und Live-Größenwechsel im integrierten VS-Code-Terminal wurden für den regulären Werkhof in diesem Durchgang nicht geprüft.
+
+#### Integrierte Spielsitzung · 26.11.2026 · CODEX
+
+- T002/T006: Der Ablauf startete im Titelmenü. Bei 80×24 Terminalzellen wurden Charaktererstellung mit Retry, Pfeiltasten und WASD, Kollision, Türen, PLÖPP, beide Aufträge, Bibliotheks-CRUD, Kauf, zwei abgelehnte Käufe, Truhe, Hanno mit bestehender Figur, Esc, Wiederaufnahme und Ausgang geprüft. Die Werte und Änderungen blieben beim Ortswechsel erhalten. Ein neues Spiel startete mit frischem Zustand. Bei 55×19 wurden Charakter, Status, Bewegung und Rückkehr aus der Kompaktansicht geprüft.
+- T004: Neun Abläufe des Legacy-Einstiegs wurden in einem temporären Prüfharness erneut mit Python einschließlich bestehender Hanno-Textrevision verglichen. Der Einstieg aus der Karte mit derselben Figur wurde zusätzlich in T006 geprüft. Beide unveränderten Labs liefen erneut im Pseudoterminal.
+- Der abschließende Build meldete 0 Warnungen und 0 Fehler. Die reservierten Pakete sind außerhalb des Spielablaufs geblieben.
+
+Der vollständige frühere Projektstand einschließlich seiner Testing-Dokumentation befindet sich zusätzlich im lokalen Backup vom 30.11.2026.
 
 <!--
 BEISPIELSTRUKTUR – KEIN ECHTES TESTERGEBNIS

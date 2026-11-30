@@ -5,19 +5,19 @@
 > Der kurze Startpunkt für DAS DING™.
 > Hier wird geklärt, was ich bauen will, warum ich es bauen will und was für das aktuelle Ziel erstmal draußen bleibt.
 
+**Offizieller Neustart am 30.11.2026**
+
 ---
 
 ## 💡 THE THING™
 
 **Was baue ich?**
 
-Ein rundenbasiertes C#-Konsolen-RPG namens **rpg-blerps**, inspiriert von meinem früheren Python-Abenteuer **„Der Frost in Ader 4-B“**.
+RPG Blerps ist ein wachsendes, modulares RPG-Lernprojekt, das meine Software-Engineering-Weiterbildung an der **WBS CODING SCHOOL** begleitet.
 
-Das Spiel ist in meiner Fantasy-Welt **Aeth'Veara** angesiedelt, genauer gesagt in Eklésia, im Handwerkerviertel „Die Unteren Tiegel“.
+Ich entwickle ein eigenes Terminal-RPG mit C# und .NET 10 innerhalb meines Fantasy-Universums **EAvA**. Der erste Schauplatz ist Eklésia mit seinen Werkhöfen und Handwerkergassen.
 
-Die Spielergruppe tritt gegen Gegner wie Rost-Nager und defekte Scutter an.
-
-Das Projekt verbindet eine überschaubare RPG-Kampfarena mit den Grundlagen objektorientierter Programmierung.
+Das RPG soll eine durchgängige grafische Terminaloberfläche erhalten, innerhalb derer sich Erkundung, Dialoge und Spielmechaniken natürlich miteinander verbinden.
 
 ---
 
@@ -25,23 +25,17 @@ Das Projekt verbindet eine überschaubare RPG-Kampfarena mit den Grundlagen obje
 
 **Warum will oder muss ich das bauen?**
 
-Das Projekt ist eine freiwillige Übung im Rahmen meiner Software-Engineering-Weiterbildung bei der WBS CODING SCHOOL.
+Ich möchte mein eigenes RPG entwickeln und dabei C# lernen, verstehen und selbstständig anwenden.
 
-Ich möchte die Grundlagen der objektorientierten Programmierung in C# praktisch anwenden und besser verstehen:
+Anstatt für jede Kursaufgabe ein separates Übungsprojekt zu erstellen, möchte ich die technischen Lernziele innerhalb eines zusammenhängenden Spiels praktisch umsetzen.
 
-- Klassen und Objekte
-- Kapselung (Encapsulation)
-- Vererbung (Inheritance)
-- Polymorphismus (Polymorphism)
-- Abstrakte Klassen und Methoden
-- Interfaces
-- Listen und Schleifen
+**Wir entwickeln ein RPG und lernen dabei C#. Wir entwickeln keine Sammlung von C#-Übungen mit RPG-Dekoration.**
 
-Statt ein beliebiges Beispielprojekt zu entwickeln, verwende ich meine eigene Fantasy-Welt und ein bereits existierendes Python-Abenteuer als kreative Grundlage.
+Die private Learning Library hält passende Unterrichtsthemen, technische Anforderungen und EAvA-Adaptionen bereit. Bei der Integration von Kursaufgaben bleiben deren verpflichtende technische Lernziele erhalten.
 
-Langfristig könnten die dabei entwickelten Konzepte und Spielmechaniken auch für mein eigenes RPG-Projekt **„EAvA – Pulse of Athera“** interessant sein.
+Nach ausdrücklicher Absprache mit meinem Instructor Renke darf ich das zweite Solo-Projekt, den Budget Tracker, als **AHK Adventurer Ledger** in RPG Blerps integrieren.
 
-Das Lernprojekt bleibt jedoch zunächst unabhängig davon.
+Langfristig möchte ich mit RPG Blerps auch Godot lernen und mich technisch auf mein größeres RPG **Pulse of Athera** vorbereiten.
 
 ---
 
@@ -49,63 +43,23 @@ Das Lernprojekt bleibt jedoch zunächst unabhängig davon.
 
 **Was ist das aktuelle Ziel, das ich erreichen will?**
 
-Eine funktionsfähige, rundenbasierte C#-Kampfarena, die die Anforderungen der WBS-Übungsaufgabe erfüllt.
+Ich entwickle RPG Blerps aus einer minimalen, funktionsfähigen C#-Projektgrundlage schrittweise selbst.
 
-### Charaktere
+Dabei stehen mein persönliches Programmierverständnis, nachvollziehbarer Code und die Freude an der Entwicklung im Vordergrund.
 
-- Eine abstrakte Basisklasse `Character`
-- Eigenschaften wie `Name`, `Health` und `MaxHealth`
-- Methoden für Angriffe, Schaden und Heilung
-- Mindestens drei abgeleitete Charakterklassen mit unterschiedlichen Angriffen
-- Ein Interface für Heilfähigkeiten
+- Spielmechaniken entstehen schrittweise und werden von mir selbst entwickelt, verstanden und getestet.
+- Die grafische Terminaloberfläche wächst gemeinsam mit den Spielmechaniken.
+- Prototype 002 – Eklésia Visual Lab dient als bestätigte visuelle und technische Referenz.
+- Das ursprüngliche Abenteuer „Der Frost in Ader 4-B“ bleibt als erzählerische Grundlage erhalten.
+- Frühere Implementierungen und technische Prototypen bleiben außerhalb des aktiven Projekts als Referenzen gesichert.
+- Die private Learning Library bleibt vollständig erhalten und dient als Grundlage für die Integration der WBS-Lernaufgaben.
+- Der aktive Arbeitsordner ist `09_EAvA-RPG-Blerps` mit `RpgBlerps.csproj`.
+- Das bestehende GitHub-Repository `kattykit1991/rpg-blerps` wird mit seiner vollständigen bisherigen Historie weiterverwendet.
+- Die vorhandenen KAT DEV TOOLS v1.0.0 bleiben der Rahmen für die Projektarbeit.
 
-Die drei spielbaren Charakterklassen orientieren sich an meinem Python-Abenteuer:
+Die konkrete Entwicklungsreihenfolge wird im [Build Guide](PROJECT_BUILD_GUIDE.md) festgehalten.
 
-- **Aegis-Ritter** – Nahkampf und Verteidigung
-- **Aether-Evokator** – Magische Angriffe
-- **Chronik-Schatten** – Schnelle und präzise Angriffe
-
-### Kampfsystem
-
-- Zwei gegnerische Gruppen mit jeweils mindestens zwei Charakteren
-- Speicherung der Gruppen in `List<Character>`
-- Rundenbasierter Kampfablauf
-- Unterschiedliche Angriffe durch Polymorphismus
-- Zufallsbasierter Schaden
-- Heilfähigkeiten
-- Anzeige der aktuellen Charakterwerte
-- Überprüfung, ob Charaktere noch leben
-- Ermittlung der Siegergruppe
-
-### Konsolenbedienung
-
-- Verständliche Textausgaben
-- Auswahlmöglichkeiten über Konsoleneingaben
-- Prüfung ungültiger Eingaben
-- Übersichtliche Darstellung des Kampfverlaufs
-
-### Projektorganisation
-
-- C#-Konsolenprojekt mit .NET
-- Klassen im Ordner `Models`
-- Versionsverwaltung mit Git und GitHub
-- Änderungen an `main` ausschließlich über Pull Requests
-- README mit Projektbeschreibung und Anleitung
-- UML-Klassendiagramm
-
-### Definition of Done
-
-DAS DING TUT DINGE™, wenn:
-
-1. Das Konsolenprogramm startet.
-2. Zwei Gruppen mit unterschiedlichen Charakteren gegeneinander kämpfen.
-3. Angriffe und Heilung funktionieren.
-4. Lebenspunkte korrekt aktualisiert werden.
-5. Besiegte Charaktere nicht weiterkämpfen.
-6. Das Spiel eine Siegergruppe ermittelt.
-7. Ungültige Eingaben das Programm nicht zum Absturz bringen.
-8. Die grundlegenden OOP-Anforderungen erfüllt sind.
-9. README und UML-Diagramm vorhanden sind.
+Den tatsächlichen Entwicklungsstand hält das [Savegame](PROJECT_STATE.md) fest.
 
 ---
 
@@ -113,27 +67,24 @@ DAS DING TUT DINGE™, wenn:
 
 **Was gehört ausdrücklich noch nicht zum aktuellen Ziel?**
 
-Das Projekt soll zunächst eine überschaubare Lernübung bleiben.
+<!-- Ideen dürfen existieren. Sie müssen nur nicht alle JETZT gebaut werden.
+NOT NOW bedeutet nicht NEVER – der Scope darf später bewusst erweitert werden. -->
 
-Folgende Ideen gehören deshalb noch nicht zum aktuellen Umfang:
+- Eine vollständige Feature-Roadmap für das gesamte RPG.
+- Die sofortige Umsetzung sämtlicher bisheriger C#-Kursaufgaben.
+- Eine vollständige grafische Terminaloberfläche von Anfang an.
+- Isolierte Lehrhallen, Übungsmenüs oder künstliche Demonstrationsbereiche.
+- Eine umfangreiche Architektur für noch nicht benötigte Spielsysteme.
+- Die Erweiterung der Spielwelt über den aktuellen Entwicklungsbedarf hinaus.
+- Eine Umsetzung in Godot.
 
-- Vollständige Umsetzung des Python-Abenteuers
-- Umfangreiche Dialoge und verzweigte Quests
-- Erkundbare Spielwelt
-- Grafische Benutzeroberfläche
-- Pixelart und Animationen
-- Inventar- und Ausrüstungssystem
-- Erfahrungspunkte und Levelsystem
-- Komplexe Fähigkeiten- und Magiesysteme
-- Speichersystem
-- Integration in Godot
-- Direkte Einbindung in „EAvA – Pulse of Athera“
+Die frühere Kampfarena bleibt als historische Lern- und Konzeptreferenz erhalten und ist eine mögliche spätere Erweiterung.
 
-Die spätere Wiederverwendung von Konzepten oder Code bleibt ausdrücklich möglich.
+Der Umfang wächst bewusst mit dem Spiel und meinem eigenen Verständnis.
 
-**NOT NOW bedeutet nicht NEVER.**
+Brainblerps dürfen existieren, ohne automatisch zu Entwicklungsaufgaben zu werden.
 
 ---
 
-> 👻 Part of **KAT · DEV TOOLS** · katcoded.de
+> 👻 Part of **KAT · DEV TOOLS** · katcoded.de  
 > See `DEV_TOOLS_README.md` for information about this toolkit.

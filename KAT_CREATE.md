@@ -1,4 +1,4 @@
-# rpg-blerps
+# 09_EAvA-RPG-Blerps
 
 Erzeugt mit KAT CREATE: CLI · C# · .NET · Konsolenprogramm
 
