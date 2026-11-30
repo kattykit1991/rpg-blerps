@@ -21,10 +21,9 @@ Das aktuelle Ziel / die aktuelle Stage.
 Nicht die komplette Projektvision – dafür gibt es PROJECT_START.md.
 -->
 
-- STAGE 01 · Projektgrundlage abschließen.
-- Die KAT DEV TOOLS an den Clean Restart vom 30.11.2026 anpassen.
-- Eine stabile Git-Grundlage für die zukünftige Entwicklung über Feature-Branches schaffen.
-- Anschließend mit STAGE 02 · Hauptmenü beginnen.
+- STAGE 02 · Hauptmenü fertigstellen.
+- Die bereits funktionierende Pfeiltastennavigation um die Bestätigung mit Enter ergänzen.
+- Die Menüaktionen vorbereiten und das Hauptmenü vollständig testen.
 - STAGE 04 · AHK Adventurer Ledger besitzt besondere Priorität, da der Budget Tracker das aktuelle WBS-Wochenprojekt ist.
 
 ---
@@ -44,16 +43,39 @@ des aktuellen Zustands wirklich wichtig sind.
 ### Aktive Projektgrundlage
 
 - RPG Blerps wurde am 30.11.2026 bewusst auf eine minimale C#-Projektgrundlage zurückgeführt.
+- STAGE 01 wurde abgeschlossen.
 - Die bisherige umfangreiche automatische Implementierung befindet sich nicht mehr im aktiven Anwendungscode.
-- Die aktive Program.cs enthält aktuell ausschließlich:
-
-  `Console.WriteLine("Willkommen in Eklésia!");`
-
 - RpgBlerps.csproj verwendet weiterhin .NET 10.
 - Nullable Reference Types und Implicit Usings sind aktiviert.
-- `dotnet build` wurde erfolgreich ausgeführt.
-- `dotnet run` wurde erfolgreich ausgeführt und zeigt die erwartete Begrüßung an.
-- Aktuell sind noch keine neuen Spielmechaniken implementiert.
+- Program.cs dient als Einstiegspunkt und ruft MainMenu.Show() auf.
+
+### STAGE 02 · Hauptmenü
+
+Aktuelle Entwicklungsdatei: `UI/MainMenu.cs`
+
+Bereits implementiert:
+
+- Farbiger Titelbildschirm.
+- Begrüßung in Aeth'Veara.
+- Drei Menüoptionen: Neues Spiel, Weiterspielen und Spiel beenden.
+- String-Array für die Menüoptionen.
+- Auswahlvariable selectedIndex.
+- Darstellung des Auswahlpfeils mittels for-Schleife und if/else.
+- Wiederholte Menüanzeige mittels while-Schleife.
+- Navigation mit den Pfeiltasten.
+- Begrenzung der Auswahl auf gültige Array-Indizes.
+- Vorläufiges Beenden mit Escape.
+- Nummerierte Codeabschnitte und persönliche KATCOMMENTS™.
+
+Das Menü wurde erfolgreich gestartet und die Navigation ausprobiert.
+
+Noch offen:
+
+- Auswahl mit Enter bestätigen.
+- Menüaktionen mittels switch ausführen.
+- Vorläufige Aktionen für noch nicht verfügbare Spielfunktionen.
+- Reguläres Beenden über die entsprechende Menüoption.
+- Vollständige Prüfung der Menüfunktionen und Auswahlgrenzen.
 
 ### Gesicherte Entwicklungsstände
 
@@ -97,14 +119,24 @@ Die grafische Terminaloberfläche wird zukünftig schrittweise gemeinsam mit den
 ### Git und GitHub
 
 - Repository: `kattykit1991/rpg-blerps`
-- Aktueller Arbeitsbranch: `feature/clean-restart`
-- Der minimale Clean Restart wurde committed und auf GitHub gepusht.
-- Der vorherige Commit `15eb954` enthält den ursprünglichen C#-Port des Abenteuers.
-- Der Tag `archive/arena-pre-restart` markiert den historischen Arena-Stand.
-- Der Schutz von `main` muss noch überprüft werden.
-- Der Clean-Restart-Branch wurde noch nicht in `main` übernommen.
-- Zukünftige Features sollen auf eigenen Feature-Branches entwickelt werden.
-- Die aktuelle Überarbeitung der Dev Tools ist noch nicht committed.
+- Aktueller Arbeitsbranch: `feature/main-menu`
+- Der Clean Restart wurde erfolgreich per Pull Request in main übernommen.
+- Der lokale main-Branch wurde anschließend aktualisiert.
+- Branch Protection für main wurde eingerichtet.
+- Änderungen an main erfolgen über Pull Requests.
+- Eine zusätzliche Freigabe durch andere Personen ist nicht erforderlich.
+- Zukünftige Features werden auf eigenen Feature-Branches entwickelt.
+- Der erste Entwicklungsstand des Hauptmenüs wurde committed und erfolgreich gepusht.
+- Commit-Nachricht: `feat: add main menu with keyboard navigation`
+- Der lokale Feature-Branch trackt `origin/feature/main-menu`.
+- Für zukünftige Pushes auf diesem Branch genügt `git push`.
+- Der Pull Request für das Hauptmenü wird bewusst erst nach dessen vollständiger Fertigstellung und Prüfung erstellt.
+- Der main-Branch bleibt bis dahin unverändert.
+
+Historische Referenzen:
+
+- Commit `15eb954`: Ursprünglicher C#-Port des Abenteuers.
+- Tag `archive/arena-pre-restart`: Historischer Arena-Stand.
 
 ### KAT DEV TOOLS
 
@@ -112,8 +144,12 @@ Die grafische Terminaloberfläche wird zukünftig schrittweise gemeinsam mit den
 - PROJECT_START.md beschreibt den neuen Projektansatz.
 - PROJECT_REQUIREMENTS.md enthält die gemeinsam festgelegten Anforderungen an RPG Blerps.
 - PROJECT_BUILD_GUIDE.md enthält eine vollständige Entwicklungsroute mit 14 Stages, konkreten Bauschritten und generischen C#-Lernbausteinen.
-- PROJECT_STATE.md wird mit diesem Savepoint aktualisiert.
-- PROJECT_TESTING.md und README.md müssen noch an den Neustart angepasst werden.
+- PROJECT_TESTING.md wurde an den Clean Restart angepasst.
+- README.md wurde aktualisiert.
+- Die überarbeiteten Dev Tools wurden committed, gepusht und in main übernommen.
+- Der Build Guide wird während der Entwicklung entsprechend dem tatsächlichen Fortschritt gepflegt.
+- Die ersten Fortschrittsänderungen am Build Guide wurden gemeinsam mit der Hauptmenünavigation committed und gepusht.
+- PROJECT_STATE.md enthält den aktuellen Wiedereinstiegsstand.
 
 ### Learning Library
 
@@ -142,7 +178,7 @@ Die dokumentierten Implementierungsstände können teilweise noch den vorherigen
 - Die vorgesehene EAvA-Adaption ist das AHK Adventurer Ledger.
 - Das öffentliche GitHub-Repository soll im vorgesehenen Slack-Kanal geteilt werden.
 - Kleine Entwicklungsschritte sollen regelmäßig committed und gepusht werden.
-- Der main-Branch soll geschützt sein.
+- Der main-Branch ist geschützt.
 - Die vollständige Abgabefrist ist noch nicht bekannt.
 
 ---
@@ -156,20 +192,51 @@ Möglichst konkret, damit Future-Kat nicht erst wieder herausfinden muss,
 wo sie anfangen wollte.
 -->
 
-### STAGE 01 abschließen
+### STAGE 02 · Hauptmenü fertigstellen
 
-- PROJECT_TESTING.md an den aktuellen Neustart anpassen.
-- README.md aktualisieren.
-- Die Änderungen an den Dev Tools überprüfen, committen und pushen.
-- Branch Protection für main überprüfen.
-- Den Clean-Restart-Branch per Pull Request in main übernehmen.
+Weiterarbeiten auf dem bestehenden Branch:
 
-### Danach: STAGE 02 · Hauptmenü
+`feature/main-menu`
 
-- Einen neuen Feature-Branch auf Grundlage des stabilen main-Branches erstellen.
-- Mit Bauschritt 1 aus dem Build Guide beginnen.
-- Den Titelbildschirm selbst entwickeln.
-- Schrittweise ein interaktives, tastaturgesteuertes Hauptmenü aufbauen.
+Es ist kein neuer Feature-Branch erforderlich.
+
+Aktuelle Entwicklungsdatei:
+
+`UI/MainMenu.cs`
+
+Nächster konkreter Bauschritt:
+
+Abschnitt 7 · MENU ACTIONS innerhalb der bestehenden while-Schleife ergänzen.
+
+- Enter mittels ConsoleKey.Enter erkennen.
+- Mit switch (selectedIndex) zwischen den drei Menüaktionen unterscheiden.
+- Für Neues Spiel und Weiterspielen vorläufige Aktionen vorsehen.
+- Bei Spiel beenden menuRunning auf false setzen.
+
+Die vollständige Charaktererstellung und das Laden von Spielständen werden erst in ihren jeweiligen Entwicklungsstages umgesetzt.
+
+Die bereits funktionierende Menüanzeige und Pfeiltastennavigation müssen für diesen Bauschritt nicht umgebaut werden.
+
+Die bestehende KATCOMMENTS™-Struktur bleibt erhalten.
+
+### STAGE 02 abschließen
+
+- Sämtliche Menüoptionen ausprobieren.
+- Navigation nach oben und unten überprüfen.
+- Verhalten an den Auswahlgrenzen überprüfen.
+- Bestätigung mittels Enter überprüfen.
+- Reguläres Beenden des Menüs überprüfen.
+- Requirements, Build Guide und Testing-Dokumentation entsprechend dem tatsächlichen Ergebnis aktualisieren.
+- Änderungen committen und pushen.
+- Erst nach Fertigstellung und Prüfung des Hauptmenüs einen Pull Request erstellen.
+- Das abgeschlossene Feature in main übernehmen.
+- Den lokalen main-Branch aktualisieren.
+
+### Danach: STAGE 03 · Charaktererstellung
+
+Die Charaktererstellung wird auf einem eigenen Feature-Branch entwickelt.
+
+STAGE 04 · AHK Adventurer Ledger behält aufgrund des aktuellen WBS-Wochenprojekts besondere Priorität.
 
 Die konkrete Bauroute und die benötigten generischen Syntaxbeispiele stehen in:
 
@@ -187,8 +254,10 @@ Technische Mikrodetails dürfen direkt im Code kommentiert oder – wenn sie nur
 zwischengespeichert werden sollen – in NOTES.md geparkt werden.
 -->
 
-- Für die minimale aktive Anwendung sind derzeit keine technischen Fehler bekannt.
-- Teile der bisherigen Testing-Dokumentation beschreiben noch den ausgelagerten Entwicklungsstand.
+- Für den bisherigen Menüstand sind derzeit keine technischen Fehler bekannt.
+- Die Enter-Auswahl ist noch nicht implementiert.
+- Die vollständige systematische Prüfung des Hauptmenüs steht noch aus.
+- Historische Testergebnisse sind entsprechend gekennzeichnet und gelten nicht für das neue aktive Spiel.
 - Die Learning Library wurde noch nicht vollständig mit den ursprünglichen WBS-Aufgabenstellungen abgeglichen.
 - Die dokumentierten Implementierungsstände der Learning Library müssen vom neuen aktiven Projektstand unterschieden werden.
 
@@ -278,6 +347,54 @@ Es werden keine isolierten Lehrhallen, künstlichen Demonstrationsbereiche oder 
 
 Die gesicherten Implementierungen dürfen als Nachschlagewerk dienen.
 
+### Persönliche Codeorganisation und KATCOMMENTS™
+
+Für die weitere Entwicklung wird der persönliche KATCOMMENTS™-Standard v0.2 verwendet.
+
+Die eigene Codeorganisation ist ein wichtiger Bestandteil des Lernprozesses und soll nicht zugunsten einer fremden, weniger verständlichen Arbeitsweise aufgegeben werden.
+
+Der Code darf innerhalb der gültigen C#-Sprachregeln so organisiert werden, wie er für Kat verständlich und gut navigierbar ist.
+
+Wichtige Bestandteile:
+
+- Nummerierte und deutlich erkennbare Codeabschnitte.
+- Variablen möglichst übersichtlich am Anfang ihres jeweiligen Gültigkeitsbereichs.
+- Logisch gruppierte Methoden und zusammengehörige Anweisungen.
+- Persönliche Kommentare direkt am relevanten Code.
+- Kommentare oberhalb komplexerer Logik.
+- Kleine technische Spickzettel für neue oder schwierige Konzepte.
+- Verständlichkeit vor unnötiger Kürze.
+- Natürlicher Humor und English-to-Kat-Erklärungen.
+
+Die bestehenden persönlichen KATCOMMENTS™-Regeln sind maßgeblich.
+
+### Vorgehensweise bei neuen Spielmechaniken
+
+Vor Beginn eines neuen Bauschritts soll der Gesamtzusammenhang verständlich sein.
+
+Die bevorzugte Reihenfolge lautet:
+
+1. Verstehen, was die fertige Spielmechanik leisten soll.
+2. Verstehen, welche Bestandteile dafür benötigt werden.
+3. Bestimmen, in welche Dateien und Codeabschnitte diese Bestandteile gehören.
+4. Die einzelnen Bestandteile selbst programmieren.
+5. Zusammengehörige Funktionen sinnvoll testen.
+6. Den erreichten Fortschritt dokumentieren und sichern.
+
+Kleine Bauschritte sollen aufeinander aufbauen und keine vermeidbare Doppelarbeit verursachen.
+
+Der vollständige Zusammenhang darf vorab erklärt werden, ohne die gesamte Implementierung vorwegzunehmen.
+
+Bekannte Dateiverantwortlichkeiten werden möglichst von Anfang an sinnvoll getrennt.
+
+Keine unnötigen Refactorings, keine ungefragten Logikänderungen und keine künstliche Verkomplizierung des Codes.
+
+Bei reinen Kommentar- oder Formatierungsaufgaben bleibt die vorhandene Programmlogik unverändert.
+
+Der Code soll auch nach einer längeren Pause verständlich und leicht navigierbar sein.
+
+Kat programmiert selbst. Unterstützende Agenten erklären, begleiten, helfen bei Fehlern und liefern bei Bedarf verständliche Syntaxbeispiele.
+
 ### Bestätigte Spielrichtung
 
 RPG Blerps ist ein kleines ASCII-/ANSI-Terminal-RPG mit Dungeon-Crawler-Elementen.
@@ -323,6 +440,18 @@ Dokumentationsstand, Implementierungsstand und persönlicher Lernfortschritt sin
 Eine frühere automatische Implementierung bedeutet nicht, dass die dazugehörigen Konzepte selbst programmiert oder vollständig verstanden wurden.
 
 Die konkrete Entwicklungsreihenfolge steht im Build Guide.
+
+### Git-Workflow
+
+Kleine, nachvollziehbare Entwicklungsschritte dürfen einzeln committed und gepusht werden.
+
+Ein Feature-Branch kann mehrere Zwischenstände und Commits enthalten.
+
+Ein Pull Request wird nicht nach jedem einzelnen Commit erstellt, sondern für RPG Blerps bewusst erst dann, wenn das zugehörige Feature vollständig umgesetzt und ausreichend geprüft wurde.
+
+Dadurch bleiben Zwischenstände auf GitHub gesichert, während main einen stabilen Entwicklungsstand enthält.
+
+Agenten führen keine eigenständigen Commits, Pushes, Merges oder Resets durch.
 
 ### Historische Referenzen
 
