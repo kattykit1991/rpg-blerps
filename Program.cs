@@ -1,1 +1,1 @@
-Console.WriteLine("Willkommen in Eklésia!");
+MainMenu.Show();
