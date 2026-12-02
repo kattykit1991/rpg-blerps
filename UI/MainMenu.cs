@@ -135,9 +135,43 @@ public class MainMenu
             // Der Pfeil selbst bewegt sich dadurch noch nicht.
             // Dafür muss das Menü mit dem neuen Index erneut angezeigt werden.
 
+            // =========================
+            // 7. MENU ACTIONS
+            // =========================
+
+            // Entertaste nach unten gedrückt?
+            if (key == ConsoleKey.Enter)
+            {
+                // 👻 YIPPIE-TEST: Funktioniert die Enter-Abfrage?
+                // Console.WriteLine("YIPPIE xD");
+                // Console.ReadKey(true);
+
+                switch (selectedIndex)
+                {
+                    case 0:
+                        // Neues Spiel
+                        Console.Clear(); //Hauptmenü wegwischen.
+                        Console.WriteLine("Wer bist du?"); // Charaktererstellung anzeigen.
+                        Console.ReadKey(true);
+                        break;
+
+                    case 1:
+                        // Weiterspielen
+                        Console.Clear(); //Hauptmenü wegwischen.
+                        Console.WriteLine("BAUARBEITEN FÜR WEITERSPIELEN"); // Weiter spielen ... also bald.
+                        Console.ReadKey(true);
+                        break;
+
+                    case 2:
+                        // Spiel beenden
+                        menuRunning = false;
+                        break;
+                }
+            }
+
 
             // =========================
-            // 7. TEMPORARY TESTING
+            // 8. TEMPORARY TESTING
             // =========================
 
             // 👻 Debug/Test: Hat sich selectedIndex durch den Tastendruck verändert?

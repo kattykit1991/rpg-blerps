@@ -33,11 +33,11 @@ Falls eine Aufgabenstellung bereits Requirements oder IDs (z. B. FR001) vorgibt:
 
 | ID    | Requirement                                                                                                                                                              | Implementation | Review       |
 | ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------- | ------------ |
-| UI001 | Das Spiel besitzt ein interaktives Hauptmenü.                                                                                                                            | Open           | Not Reviewed |
-| UI002 | Das Spiel verwendet eine farbige ASCII-/ANSI-Terminaldarstellung nach dem visuellen Vorbild von Prototype 002 – Eklésia Visual Lab.                                      | Open           | Not Reviewed |
+| UI001 | Das Spiel besitzt ein interaktives Hauptmenü.                                                                                                                            | Done           | Passed       |
+| UI002 | Das Spiel verwendet eine farbige ASCII-/ANSI-Terminaldarstellung nach dem visuellen Vorbild von Prototype 002 – Eklésia Visual Lab.                                      | In Progress    | Not Reviewed |
 | UI003 | Die Spieloberfläche enthält eine begehbare Karte, eine seitliche Charakterübersicht und eine Spielchronik.                                                               | Open           | Not Reviewed |
 | UI004 | Dialoge und Spielinteraktionen werden innerhalb einer einheitlich gestalteten Terminaloberfläche dargestellt, ohne in klassische ungestaltete Konsolenmenüs zu wechseln. | Open           | Not Reviewed |
-| UI005 | Das Spiel ist vollständig über die Tastatur bedienbar.                                                                                                                   | Open           | Not Reviewed |
+| UI005 | Das Spiel ist vollständig über die Tastatur bedienbar.                                                                                                                   | In Progress    | Not Reviewed |
 | UI006 | Für kleinere Terminalfenster steht eine kompakte Darstellung zur Verfügung.                                                                                              | Open           | Not Reviewed |
 | UI007 | Das Inventar besitzt eine niedliche, übersichtliche Darstellung mit Gegenstandssymbolen, Mengen und Gegenstandsinformationen.                                            | Open           | Not Reviewed |
 | UI008 | Kleine Interaktionen werden in einfachen Textboxen und umfangreichere Interaktionen in eigenen Terminalansichten dargestellt.                                            | Open           | Not Reviewed |
@@ -200,6 +200,35 @@ Andere Zwischenstände bei Bedarf klar benennen; keine künstlichen Häkchen set
 ## 🔎 REVIEW NOTES
 
 Kurze Notizen **nur dann ergänzen, wenn tatsächlich eine Prüfung stattgefunden hat**. Keine leeren Review-Protokolle für jede Anforderung nötig.
+
+### UI001 · Interaktives Hauptmenü
+
+- Geprüft am: 02.12.2026
+- Geprüft durch: KAT
+- Geprüft: Manuelle Funktionsprüfung des Hauptmenüs.
+- Nachweis: PROJECT_TESTING.md – T009–T015, T043–T044.
+- Ergebnis: Passed.
+- Die vorgesehenen Platzhalter für Charaktererstellung und Spielstandladen funktionieren. Die eigentlichen Spielmechaniken werden in späteren Stages implementiert.
+
+### UI002 · Farbige Terminaldarstellung
+
+- Geprüft am: 02.12.2026
+- Geprüft durch: KAT
+- Geprüft: Farbige Darstellung des Hauptmenüs.
+- Nachweis: PROJECT_TESTING.md – T009.
+- Ergebnis: Teilfunktion erfolgreich geprüft.
+- Follow-up: Die vollständige Spieloberfläche nach Prototype 002 wird in späteren Stages umgesetzt.
+- Die Gesamtanforderung bleibt In Progress / Not Reviewed.
+
+### UI005 · Tastaturbedienung
+
+- Geprüft am: 02.12.2026
+- Geprüft durch: KAT
+- Geprüft: Tastaturbedienung innerhalb des Hauptmenüs.
+- Nachweis: PROJECT_TESTING.md – T010–T015, T043–T044.
+- Ergebnis: Teilfunktion erfolgreich geprüft.
+- Follow-up: Die Tastaturbedienung weiterer Spielbereiche wird während ihrer Entwicklung umgesetzt und geprüft.
+- Die Gesamtanforderung bleibt In Progress / Not Reviewed.
 
 <!--
 BEISPIELSTRUKTUR (kein echtes Review-Ergebnis):

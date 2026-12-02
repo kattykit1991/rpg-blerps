@@ -196,11 +196,11 @@ Mit `foreach` werden die enthaltenen Werte nacheinander verarbeitet.
 
 ### 3 · Menüauswahl über die Tastatur ermöglichen
 
-- [ ] Eine aktuell ausgewählte Menüoption verwalten.
-- [ ] Die ausgewählte Option sichtbar hervorheben.
-- [ ] Mit den Pfeiltasten durch die Optionen navigieren.
-- [ ] Eine Auswahl mit Enter bestätigen.
-- [ ] Verhindern, dass die Auswahl außerhalb der vorhandenen Optionen landet.
+- [x] Eine aktuell ausgewählte Menüoption verwalten.
+- [x] Die ausgewählte Option sichtbar hervorheben.
+- [x] Mit den Pfeiltasten durch die Optionen navigieren.
+- [x] Eine Auswahl mit Enter bestätigen.
+- [x] Verhindern, dass die Auswahl außerhalb der vorhandenen Optionen landet.
 
 #### 🧱 DAFÜR BRAUCHST DU
 
@@ -229,10 +229,10 @@ Ein Index kann verwendet werden, um eine aktuelle Position innerhalb einer Colle
 
 ### 4 · Menüaktionen verbinden
 
-- [ ] Auf die bestätigte Auswahl reagieren.
-- [ ] Einen vorläufigen Einstieg für ein neues Abenteuer ermöglichen.
-- [ ] Nicht verfügbare Funktionen sinnvoll behandeln.
-- [ ] Das Programm über die Menüoption zum Beenden verlassen.
+- [x] Auf die bestätigte Auswahl reagieren.
+- [x] Einen vorläufigen Einstieg für ein neues Abenteuer ermöglichen.
+- [x] Nicht verfügbare Funktionen sinnvoll behandeln.
+- [x] Das Programm über die Menüoption zum Beenden verlassen.
 
 #### 🧱 DAFÜR BRAUCHST DU
 
@@ -253,9 +253,9 @@ Ein `switch` kann unterschiedliche Aktionen abhängig von einem Wert ausführen.
 
 ### 5 · Menü wiederholt anzeigen
 
-- [ ] Das Hauptmenü so lange verfügbar halten, bis das Spiel beendet wird oder in eine andere Ansicht wechselt.
-- [ ] Die Anzeige nach einer Navigation aktualisieren.
-- [ ] Unbekannte Tasteneingaben sinnvoll ignorieren.
+- [x] Das Hauptmenü so lange verfügbar halten, bis das Spiel beendet wird oder in eine andere Ansicht wechselt.
+- [x] Die Anzeige nach einer Navigation aktualisieren.
+- [x] Unbekannte Tasteneingaben sinnvoll ignorieren.
 
 #### 🧱 DAFÜR BRAUCHST DU
 
@@ -285,13 +285,13 @@ Für die erste Menüversion ist das ausreichend. Eine flackerfreie Aktualisierun
 
 ## ✅ FERTIG, WENN
 
-- [ ] Beim Programmstart erscheint ein gestaltetes Hauptmenü.
-- [ ] Die Auswahl lässt sich mit der Tastatur bewegen.
-- [ ] Die aktuelle Auswahl ist eindeutig sichtbar.
-- [ ] Enter löst die ausgewählte Aktion aus.
-- [ ] Nicht implementierte Optionen verursachen keinen Absturz.
-- [ ] Das Spiel kann regulär beendet werden.
-- [ ] Ich verstehe den selbst geschriebenen Menücode.
+- [x] Beim Programmstart erscheint ein gestaltetes Hauptmenü.
+- [x] Die Auswahl lässt sich mit der Tastatur bewegen.
+- [x] Die aktuelle Auswahl ist eindeutig sichtbar.
+- [x] Enter löst die ausgewählte Aktion aus.
+- [x] Nicht implementierte Optionen verursachen keinen Absturz.
+- [x] Das Spiel kann regulär beendet werden.
+- [x] Ich verstehe den selbst geschriebenen Menücode.
 
 ---
 

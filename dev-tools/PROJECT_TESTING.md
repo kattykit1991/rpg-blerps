@@ -66,13 +66,15 @@ Die Platzhalterzeile unten durch echte Tests ersetzen oder entfernen.
 
 | ID   | Added by | Test                                  | Expected Result                                                    | Status |
 | ---- | -------- | ------------------------------------- | ------------------------------------------------------------------ | ------ |
-| T009 | KAT      | Hauptmenü starten (UI001)             | Beim Programmstart erscheint das gestaltete Hauptmenü.             | Open   |
-| T010 | KAT      | Menü mit Pfeiltasten bedienen (UI005) | Die Auswahl lässt sich bewegen und ist eindeutig sichtbar.         | Open   |
-| T011 | KAT      | Auswahlgrenzen überprüfen             | Die Auswahl kann keinen ungültigen Menüindex erreichen.            | Open   |
-| T012 | KAT      | Auswahl mit Enter bestätigen          | Die ausgewählte Aktion wird ausgeführt.                            | Open   |
-| T013 | KAT      | Nicht verfügbare Menüoption auswählen | Das Spiel reagiert verständlich und stürzt nicht ab.               | Open   |
-| T014 | KAT      | Unbekannte Tasteneingabe              | Die Eingabe verursacht keinen Absturz und keine unerlaubte Aktion. | Open   |
-| T015 | KAT      | Spiel über Hauptmenü beenden          | Das Programm wird regulär beendet.                                 | Open   |
+| T009 | KAT      | Hauptmenü starten (UI001)             | Beim Programmstart erscheint das gestaltete Hauptmenü.             | Passed |
+| T010 | KAT      | Menü mit Pfeiltasten bedienen (UI005) | Die Auswahl lässt sich bewegen und ist eindeutig sichtbar.         | Passed |
+| T011 | KAT      | Auswahlgrenzen überprüfen             | Die Auswahl kann keinen ungültigen Menüindex erreichen.            | Passed |
+| T012 | KAT      | Auswahl mit Enter bestätigen          | Die ausgewählte Aktion wird ausgeführt.                            | Passed |
+| T013 | KAT      | Nicht verfügbare Menüoption auswählen | Das Spiel reagiert verständlich und stürzt nicht ab.               | Passed |
+| T014 | KAT      | Unbekannte Tasteneingabe              | Die Eingabe verursacht keinen Absturz und keine unerlaubte Aktion. | Passed |
+| T015 | KAT      | Spiel über Hauptmenü beenden          | Das Programm wird regulär beendet.                                 | Passed |
+| T043 | KAT      | Spiel über Escape beenden             | Das Programm wird regulär beendet.                                 | Passed |
+| T044 | KAT      | Aus Platzhalteranzeigen zurückkehren  | Das Hauptmenü wird nach einem Tastendruck erneut angezeigt.        | Passed |
 
 ### 🧙 Stage 03 · Charaktererstellung
 
@@ -233,6 +235,33 @@ Bei Fehlern sollen die Informationen zum Nachvollziehen und Reproduzieren ausrei
 - Ausführung: `dotnet run`
 - Beobachtet: Das Programm zeigte „Willkommen in Eklésia!“ an.
 - Ergebnis: Passed
+
+### T009–T015, T043–T044 · Hauptmenü
+
+- Geprüft am: 02.12.2026
+- Durchgeführt von: KAT
+- Methode: Manuelle Funktionsprüfung
+- Ausführung: `dotnet run`
+
+Beobachtete Ergebnisse:
+
+- T009: Das gestaltete und farbige Hauptmenü wird korrekt angezeigt.
+- T010: Die Pfeiltasten verändern die Auswahl. Der Auswahlpfeil zeigt die aktuelle Position eindeutig an.
+- T011: Die Auswahl bleibt innerhalb der gültigen Array-Indizes. Die obere und untere Auswahlgrenze funktionieren.
+- T012: Enter führt die jeweils ausgewählte Menüaktion aus.
+- T013: Neues Spiel und Weiterspielen öffnen ihre vorgesehenen Platzhalteranzeigen, ohne dass das Programm abstürzt.
+- T014: Andere Tasteneingaben verursachen weder einen Absturz noch eine unerlaubte Menüaktion.
+- T015: Die Menüoption Spiel beenden beendet das Programm regulär.
+- T043: Escape beendet das Programm regulär.
+- T044: Beide Platzhalteranzeigen ermöglichen nach einem Tastendruck die Rückkehr ins Hauptmenü.
+
+Ergebnis: Alle neun Testfälle bestanden (Passed).
+
+Bei der manuellen Prüfung wurden keine technischen Fehler festgestellt.
+
+Die Charaktererstellung und das Laden von Spielständen sind bewusst noch nicht implementiert. Die Prüfung bezieht sich ausschließlich auf die Menüfunktionen und ihre vorgesehenen Platzhalter.
+
+Es wurden keine automatisierten Unit Tests durchgeführt.
 
 ### Historische Ergebnisse vor dem Clean Restart
 

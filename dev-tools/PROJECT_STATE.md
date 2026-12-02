@@ -8,7 +8,7 @@
 
 ---
 
-**Letzter Savepoint: 30.11.2026 · WBS-Kurswoche 29**
+**Letzter Savepoint: 02.12.2026 · WBS-Kurswoche 29**
 
 ---
 
@@ -21,9 +21,10 @@ Das aktuelle Ziel / die aktuelle Stage.
 Nicht die komplette Projektvision – dafür gibt es PROJECT_START.md.
 -->
 
-- STAGE 02 · Hauptmenü fertigstellen.
-- Die bereits funktionierende Pfeiltastennavigation um die Bestätigung mit Enter ergänzen.
-- Die Menüaktionen vorbereiten und das Hauptmenü vollständig testen.
+- STAGE 02 · Hauptmenü wurde technisch abgeschlossen und erfolgreich manuell getestet.
+- Die abschließende Projektdokumentation wurde aktualisiert.
+- Das fertige Hauptmenü committen, pushen und per Pull Request in main übernehmen.
+- Anschließend STAGE 03 · Charaktererstellung beginnen.
 - STAGE 04 · AHK Adventurer Ledger besitzt besondere Priorität, da der Budget Tracker das aktuelle WBS-Wochenprojekt ist.
 
 ---
@@ -51,9 +52,11 @@ des aktuellen Zustands wirklich wichtig sind.
 
 ### STAGE 02 · Hauptmenü
 
+**Status: Technisch abgeschlossen und erfolgreich manuell getestet.**
+
 Aktuelle Entwicklungsdatei: `UI/MainMenu.cs`
 
-Bereits implementiert:
+Implementierte Funktionen:
 
 - Farbiger Titelbildschirm.
 - Begrüßung in Aeth'Veara.
@@ -64,18 +67,48 @@ Bereits implementiert:
 - Wiederholte Menüanzeige mittels while-Schleife.
 - Navigation mit den Pfeiltasten.
 - Begrenzung der Auswahl auf gültige Array-Indizes.
-- Vorläufiges Beenden mit Escape.
+- Bestätigung der ausgewählten Menüoption mittels Enter.
+- Unterscheidung der Menüaktionen mittels switch.
+- Vorläufige Anzeige für die Charaktererstellung.
+- Vorläufige Anzeige für das Laden eines Spielstands.
+- Rückkehr ins Hauptmenü nach beiden vorläufigen Anzeigen.
+- Reguläres Beenden über die Menüoption Spiel beenden.
+- Beenden über Escape.
 - Nummerierte Codeabschnitte und persönliche KATCOMMENTS™.
 
-Das Menü wurde erfolgreich gestartet und die Navigation ausprobiert.
+### Erfolgreiche manuelle Menütests
 
-Noch offen:
+Am 02.12.2026 wurden sämtliche vorgesehenen Menüfunktionen erfolgreich ausprobiert.
 
-- Auswahl mit Enter bestätigen.
-- Menüaktionen mittels switch ausführen.
-- Vorläufige Aktionen für noch nicht verfügbare Spielfunktionen.
-- Reguläres Beenden über die entsprechende Menüoption.
-- Vollständige Prüfung der Menüfunktionen und Auswahlgrenzen.
+- [x] Hauptmenü wird korrekt angezeigt.
+- [x] Navigation mit der Pfeiltaste nach oben funktioniert.
+- [x] Navigation mit der Pfeiltaste nach unten funktioniert.
+- [x] Die Auswahl bleibt am obersten Eintrag stehen.
+- [x] Die Auswahl bleibt am untersten Eintrag stehen.
+- [x] Enter wird korrekt erkannt.
+- [x] Neues Spiel öffnet die vorgesehene Platzhalteranzeige.
+- [x] Weiterspielen öffnet die vorgesehene Platzhalteranzeige.
+- [x] Beide Platzhalter ermöglichen die Rückkehr ins Hauptmenü.
+- [x] Spiel beenden beendet das Programm.
+- [x] Escape beendet das Programm.
+- [x] Andere Tasten verursachen keine Fehler.
+
+Bei diesen manuellen Tests wurden keine technischen Fehler festgestellt.
+
+Die tatsächliche Charaktererstellung und das Laden von Spielständen sind bewusst noch nicht implementiert. Diese Funktionen gehören zu ihren jeweiligen Entwicklungsstages.
+
+Die Platzhalter erfüllen die vorgesehenen Anforderungen von STAGE 02.
+
+Die bisherigen auskommentierten Testanweisungen bleiben als nachvollziehbare Lern- und Entwicklungsreferenz erhalten.
+
+Die manuellen Testergebnisse wurden in PROJECT_TESTING.md dokumentiert.
+
+Relevante Test-IDs:
+
+- T009–T015
+- T043–T044
+
+Für das Hauptmenü wurden bisher keine automatisierten Unit Tests implementiert.
 
 ### Gesicherte Entwicklungsstände
 
@@ -130,8 +163,11 @@ Die grafische Terminaloberfläche wird zukünftig schrittweise gemeinsam mit den
 - Commit-Nachricht: `feat: add main menu with keyboard navigation`
 - Der lokale Feature-Branch trackt `origin/feature/main-menu`.
 - Für zukünftige Pushes auf diesem Branch genügt `git push`.
-- Der Pull Request für das Hauptmenü wird bewusst erst nach dessen vollständiger Fertigstellung und Prüfung erstellt.
-- Der main-Branch bleibt bis dahin unverändert.
+- Das Hauptmenü wurde am 02.12.2026 technisch fertiggestellt und erfolgreich manuell getestet.
+- Die zugehörige Projektdokumentation wurde aktualisiert.
+- Der abschließende Commit und Push des vollständigen Hauptmenüs stehen noch aus.
+- Der Pull Request für das Hauptmenü wurde noch nicht erstellt.
+- Der main-Branch bleibt bis zur Übernahme des abgeschlossenen Features unverändert.
 
 Historische Referenzen:
 
@@ -149,7 +185,20 @@ Historische Referenzen:
 - Die überarbeiteten Dev Tools wurden committed, gepusht und in main übernommen.
 - Der Build Guide wird während der Entwicklung entsprechend dem tatsächlichen Fortschritt gepflegt.
 - Die ersten Fortschrittsänderungen am Build Guide wurden gemeinsam mit der Hauptmenünavigation committed und gepusht.
-- PROJECT_STATE.md enthält den aktuellen Wiedereinstiegsstand.
+- STAGE 02 wurde im Build Guide vollständig abgehakt.
+- PROJECT_STATE.md enthält den aktuellen Wiedereinstiegsstand vom 02.12.2026.
+- Die erfolgreichen manuellen Menütests wurden in PROJECT_TESTING.md übernommen.
+- PROJECT_REQUIREMENTS.md wurde auf erforderliche Statusaktualisierungen überprüft und aktualisiert.
+
+Aktualisierte Anforderungsstände:
+
+| Requirement | Implementation | Review       |
+| ----------- | -------------- | ------------ |
+| UI001       | Done           | Passed       |
+| UI002       | In Progress    | Not Reviewed |
+| UI005       | In Progress    | Not Reviewed |
+
+UI002 und UI005 wurden bisher nur teilweise durch das Hauptmenü umgesetzt. Die vollständige Umsetzung erfolgt gemeinsam mit den weiteren Spielmechaniken.
 
 ### Learning Library
 
@@ -157,18 +206,70 @@ Die private Learning Library befindet sich weiterhin unter:
 
 `docs/learning/`
 
-Sie enthält 21 dokumentierte Lernpakete:
+Sie enthält 23 dokumentierte Lernpakete:
 
-- 19 reguläre C#-Übungen.
+- 21 C#-Übungen, davon CSH-20 als optionale Übung.
 - 2 Solo-Projekte.
 
 Die Learning Library enthält strukturierte LMS-Digests, EAvA-Adaptionen, technische Anforderungen, Lernziele, Fortschrittsübersichten und Anforderungsverfolgung.
+
+Am 02.12.2026 wurden die beiden neuen Lernpakete CSH-20 und CSH-21 ergänzt.
+
+Die folgenden Übersichten wurden entsprechend aktualisiert:
+
+- README.md
+- LEARNING_MAP.md
+- LEARNING_PROGRESS.md
+- REQUIREMENT_TRACEABILITY.md
 
 Der Ausschluss der Learning Library durch `.gitignore` wurde überprüft.
 
 Die Überprüfung mit `git ls-files` ergab außerdem, dass die Learning Library und CODEX_HANDOFF.md nicht von Git getrackt werden.
 
-Die dokumentierten Implementierungsstände können teilweise noch den vorherigen Entwicklungsstand beschreiben und müssen vor einer erneuten Verwendung überprüft werden.
+Die dokumentierten Implementierungsstände älterer Lernpakete können teilweise noch den vorherigen Entwicklungsstand beschreiben und müssen vor einer erneuten Verwendung überprüft werden.
+
+### Neue WBS-Lernaufgaben
+
+Am 01.12.2026 wurden weitere Aufgaben bereitgestellt und besprochen.
+
+Am 02.12.2026 wurden beide Aufgaben anhand der vollständigen englischen Originalaufgaben in die private Learning Library aufgenommen.
+
+**CSH-20 · Generics and Constraints**
+
+- Optionale Übung.
+- Generische Klassen und Methoden.
+- Generische Repository-Klasse mit Constraints.
+- Generische Pair-Klasse und positional Record.
+- Generische Swap-Methode mit ref.
+- Generische FindMax-Methode mit IComparable<T>.
+- Mögliche EAvA-Adaption: Generic Game Repositories & Utilities.
+- Lernstatus: Introduced.
+- Implementierung: Not started.
+- EAvA-Integration: Noch nicht entschieden.
+
+**CSH-21 · Async/Await**
+
+- Reguläre Übung.
+- Asynchrone Methoden und Task<T>.
+- Vergleich sequenzieller und nebenläufiger asynchroner Operationen.
+- Task.WhenAll.
+- Zeitmessung mit Stopwatch.
+- Asynchrone Fehlerbehandlung.
+- Optionaler Console Spinner.
+- Mögliche EAvA-Adaption: Asynchronous Game Data Loading.
+- Lernstatus: Introduced.
+- Implementierung: Not started.
+- EAvA-Integration: Noch nicht entschieden.
+
+Für beide Aufgaben existieren ein LMS-Digest und eine separate EAvA-Adaptionsdatei.
+
+Die möglichen Adaptionen sind vorläufige Lernmöglichkeiten und keine bestätigten neuen Spielanforderungen.
+
+Die abschließende Adaptionsprüfung und die Implementierungsprüfung stehen noch aus.
+
+Die mögliche Integration der jeweiligen Lernkonzepte wird erst bei passenden Spielmechaniken konkret geplant.
+
+Es werden keine künstlichen Spielbereiche ausschließlich zur Demonstration dieser Konzepte entwickelt.
 
 ### Aktueller WBS-Kontext
 
@@ -181,6 +282,15 @@ Die dokumentierten Implementierungsstände können teilweise noch den vorherigen
 - Der main-Branch ist geschützt.
 - Die vollständige Abgabefrist ist noch nicht bekannt.
 
+Aktuelle Unterrichtsthemen der Kurswoche:
+
+- Dienstag: Generics und Async/Await.
+- Mittwoch: Unit Tests.
+- Donnerstag: REST, Minimal API und Endpoints.
+- Freitag: Dependency Injection und Minimal Blog API.
+
+Die neuen Lernkonzepte werden bei passenden Entwicklungsschritten berücksichtigt, ohne den aktuellen Projektumfang unnötig zu erweitern.
+
 ---
 
 ## ➡️ NEXT STEP
@@ -192,7 +302,7 @@ Möglichst konkret, damit Future-Kat nicht erst wieder herausfinden muss,
 wo sie anfangen wollte.
 -->
 
-### STAGE 02 · Hauptmenü fertigstellen
+### STAGE 02 · Hauptmenü abschließen
 
 Weiterarbeiten auf dem bestehenden Branch:
 
@@ -200,41 +310,46 @@ Weiterarbeiten auf dem bestehenden Branch:
 
 Es ist kein neuer Feature-Branch erforderlich.
 
-Aktuelle Entwicklungsdatei:
+Die Implementierung des Hauptmenüs ist abgeschlossen.
 
-`UI/MainMenu.cs`
+Es sind keine weiteren funktionalen Änderungen am Hauptmenü erforderlich, um STAGE 02 abzuschließen.
 
-Nächster konkreter Bauschritt:
+Abschlusscheckliste:
 
-Abschnitt 7 · MENU ACTIONS innerhalb der bestehenden while-Schleife ergänzen.
-
-- Enter mittels ConsoleKey.Enter erkennen.
-- Mit switch (selectedIndex) zwischen den drei Menüaktionen unterscheiden.
-- Für Neues Spiel und Weiterspielen vorläufige Aktionen vorsehen.
-- Bei Spiel beenden menuRunning auf false setzen.
-
-Die vollständige Charaktererstellung und das Laden von Spielständen werden erst in ihren jeweiligen Entwicklungsstages umgesetzt.
-
-Die bereits funktionierende Menüanzeige und Pfeiltastennavigation müssen für diesen Bauschritt nicht umgebaut werden.
-
-Die bestehende KATCOMMENTS™-Struktur bleibt erhalten.
-
-### STAGE 02 abschließen
-
-- Sämtliche Menüoptionen ausprobieren.
-- Navigation nach oben und unten überprüfen.
-- Verhalten an den Auswahlgrenzen überprüfen.
-- Bestätigung mittels Enter überprüfen.
-- Reguläres Beenden des Menüs überprüfen.
-- Requirements, Build Guide und Testing-Dokumentation entsprechend dem tatsächlichen Ergebnis aktualisieren.
-- Änderungen committen und pushen.
-- Erst nach Fertigstellung und Prüfung des Hauptmenüs einen Pull Request erstellen.
-- Das abgeschlossene Feature in main übernehmen.
-- Den lokalen main-Branch aktualisieren.
+- [x] Sämtliche Menüoptionen ausprobieren.
+- [x] Navigation nach oben und unten überprüfen.
+- [x] Verhalten an den Auswahlgrenzen überprüfen.
+- [x] Bestätigung mittels Enter überprüfen.
+- [x] Rückkehr aus den Platzhalteranzeigen überprüfen.
+- [x] Reguläres Beenden des Menüs überprüfen.
+- [x] Beenden mittels Escape überprüfen.
+- [x] Verhalten bei anderen Tasteneingaben überprüfen.
+- [x] PROJECT_BUILD_GUIDE.md aktualisieren.
+- [x] PROJECT_STATE.md aktualisieren.
+- [x] PROJECT_TESTING.md aktualisieren.
+- [x] PROJECT_REQUIREMENTS.md auf erforderliche Statusaktualisierungen überprüfen.
+- [x] CSH-20 und CSH-21 in die private Learning Library aufnehmen.
+- [x] Übersichten der privaten Learning Library aktualisieren.
+- [ ] Git-Status überprüfen.
+- [ ] Abschließende Änderungen committen.
+- [ ] Änderungen pushen.
+- [ ] Pull Request von feature/main-menu nach main erstellen.
+- [ ] Das abgeschlossene Feature in main übernehmen.
+- [ ] Den lokalen main-Branch aktualisieren.
 
 ### Danach: STAGE 03 · Charaktererstellung
 
 Die Charaktererstellung wird auf einem eigenen Feature-Branch entwickelt.
+
+Vor der Implementierung wird der vollständige Zusammenhang der Charaktererstellung betrachtet:
+
+- Welche Informationen benötigt ein Spielercharakter?
+- Welche Auswahlmöglichkeiten erhält der Spieler?
+- Welche Daten müssen gespeichert werden?
+- Welche Dateien und Codeabschnitte werden dafür benötigt?
+- Wie wird die Charaktererstellung mit dem bestehenden Hauptmenü verbunden?
+
+Anschließend erfolgt die eigenständige Implementierung in kleinen, nachvollziehbaren Bauschritten.
 
 STAGE 04 · AHK Adventurer Ledger behält aufgrund des aktuellen WBS-Wochenprojekts besondere Priorität.
 
@@ -254,12 +369,11 @@ Technische Mikrodetails dürfen direkt im Code kommentiert oder – wenn sie nur
 zwischengespeichert werden sollen – in NOTES.md geparkt werden.
 -->
 
-- Für den bisherigen Menüstand sind derzeit keine technischen Fehler bekannt.
-- Die Enter-Auswahl ist noch nicht implementiert.
-- Die vollständige systematische Prüfung des Hauptmenüs steht noch aus.
+- Für den aktuellen aktiven Menüstand sind nach den erfolgreichen manuellen Tests keine technischen Fehler bekannt.
+- Charaktererstellung und Spielstandladen sind bewusst noch nicht implementiert und stellen keine Fehler des Hauptmenüs dar.
 - Historische Testergebnisse sind entsprechend gekennzeichnet und gelten nicht für das neue aktive Spiel.
-- Die Learning Library wurde noch nicht vollständig mit den ursprünglichen WBS-Aufgabenstellungen abgeglichen.
-- Die dokumentierten Implementierungsstände der Learning Library müssen vom neuen aktiven Projektstand unterschieden werden.
+- Die Learning Library wurde noch nicht vollständig mit sämtlichen ursprünglichen WBS-Aufgabenstellungen abgeglichen.
+- Die dokumentierten Implementierungsstände älterer Lernpakete müssen vom neuen aktiven Projektstand unterschieden werden.
 
 ### Offene technische Entscheidungen
 
@@ -308,6 +422,9 @@ Hier landet technischer oder struktureller Cleanup, der gerade nicht wichtig gen
 - Den privaten CODEX_HANDOFF.md bei einer späteren Verwendung aktualisieren.
 - Die temporäre rpgblerps_ordnerstruktur.txt bei Bedarf archivieren oder entfernen.
 - Markdown-Sprunglinks im neuen Build Guide in der verwendeten Preview überprüfen.
+- Historische Testkommentare im Hauptmenü bei Bedarf deutlicher als frühere Entwicklungsstände kennzeichnen.
+
+Die auskommentierten Testanweisungen dürfen als Lernreferenz erhalten bleiben.
 
 Es sind derzeit keine aktiven Code-Refactorings erforderlich.
 
@@ -438,6 +555,8 @@ Maßgeblich sind bei Unsicherheiten die tatsächlichen Originalaufgaben.
 Dokumentationsstand, Implementierungsstand und persönlicher Lernfortschritt sind unterschiedliche Dinge.
 
 Eine frühere automatische Implementierung bedeutet nicht, dass die dazugehörigen Konzepte selbst programmiert oder vollständig verstanden wurden.
+
+Die Aufnahme einer neuen Übung in die Learning Library bedeutet nicht, dass diese sofort im Spiel implementiert werden muss.
 
 Die konkrete Entwicklungsreihenfolge steht im Build Guide.
 
