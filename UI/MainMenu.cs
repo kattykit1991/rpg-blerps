@@ -6,8 +6,6 @@ public class MainMenu
         // 1. VARIABLES
         // =========================
 
-        string border = new string('-', 30); // 30 Striche für bisschen optische Ordnung
-
         string[] options =
         {
             "Neues Spiel",
@@ -38,32 +36,29 @@ public class MainMenu
             // 2. TITLE SCREEN
             // =========================
 
-            Console.WriteLine(border);
+            ConsoleUI.DrawHeader();
+            ConsoleUI.DrawLine();
 
-            Console.ForegroundColor = ConsoleColor.Magenta; // bisschen fancy
-            Console.WriteLine("**      RPG BLERPS       **");
-            Console.WriteLine("** Der Frost in Ader 4-B **");
-            Console.ResetColor(); // sonst bleibt alles danach Magenta
+            ConsoleUI.DrawLine("RPG BLERPS", ConsoleColor.Magenta, true); // bisschen fancy
+            ConsoleUI.DrawLine("Der Frost in Ader 4-B", ConsoleColor.Cyan, true);
 
-            Console.WriteLine(border);
-
+            ConsoleUI.DrawLine();
+            ConsoleUI.DrawSeparator();
 
             // =========================
             // 3. WELCOME SCREEN
             // =========================
 
-            Console.ForegroundColor = ConsoleColor.Cyan;
-            Console.WriteLine("Willkommen in Aeth'Veara.");
-            Console.ResetColor();
-
-            Console.WriteLine(border);
-
+            ConsoleUI.DrawLine();
+            ConsoleUI.DrawLine("Willkommen in Aeth'Veara.", ConsoleColor.Cyan, true);
+            ConsoleUI.DrawLine();
 
             // =========================
             // 4. MENU DISPLAY
             // =========================
 
-            Console.WriteLine("Bitte wähle deine Aktion:");
+            ConsoleUI.DrawLine("Bitte wähle deine Aktion:", ConsoleColor.White, true);
+            ConsoleUI.DrawLine();
 
             // Alle Optionen aus dem Array nacheinander anzeigen.
             for (int i = 0; i < options.Length; i++)
@@ -72,15 +67,33 @@ public class MainMenu
                 // auch die aktuell ausgewählte Option?
                 if (i == selectedIndex)
                 {
-                    Console.WriteLine("❯ " + options[i]); // HIER BIN ICH
+                    ConsoleUI.DrawLine(
+                        "❯ " + options[i].PadRight(16),
+                        ConsoleColor.Cyan,
+                        true
+                    ); // HIER BIN ICH
                 }
                 else
                 {
-                    Console.WriteLine("  " + options[i]); // bisschen Platz statt Pfeil
+                    ConsoleUI.DrawLine(
+                        "  " + options[i].PadRight(16),
+                        ConsoleColor.White,
+                        true
+                    ); // bisschen Platz statt Pfeil
                 }
             }
 
-            Console.WriteLine(border);
+            ConsoleUI.DrawLine();
+            ConsoleUI.DrawSeparator();
+
+            // Kleine Steuerungshilfe für unsere Abenteurer.
+            ConsoleUI.DrawLine(
+                "[↑↓] Auswählen  [ENTER] Bestätigen  [ESC] Beenden",
+                ConsoleColor.DarkGray,
+                true
+            );
+
+            ConsoleUI.DrawFooter();
 
             // 👻 FOR-LOOP SPICKZETTEL
             //
@@ -94,7 +107,6 @@ public class MainMenu
             //
             // Sind beide gleich, bekommt die Option den kleinen Pfeil.
 
-
             // =========================
             // 5. KEYBOARD INPUT
             // =========================
@@ -105,7 +117,6 @@ public class MainMenu
             // ReadKey() = auf einen Tastendruck warten
             // true      = Taste nicht zusätzlich ins Terminal schreiben
             // .Key      = welche Taste wars denn jetzt?
-
 
             // =========================
             // 6. MENU NAVIGATION
@@ -149,16 +160,28 @@ public class MainMenu
                 switch (selectedIndex)
                 {
                     case 0:
-                        // Neues Spiel
-                        Console.Clear(); //Hauptmenü wegwischen.
-                        Console.WriteLine("Wer bist du?"); // Charaktererstellung anzeigen.
-                        Console.ReadKey(true);
+                        CharacterCreation.Show(); // Ab zur Charaktererstellung!
                         break;
 
                     case 1:
                         // Weiterspielen
-                        Console.Clear(); //Hauptmenü wegwischen.
-                        Console.WriteLine("BAUARBEITEN FÜR WEITERSPIELEN"); // Weiter spielen ... also bald.
+                        Console.Clear(); // Hauptmenü wegwischen.
+
+                        ConsoleUI.DrawHeader();
+                        ConsoleUI.DrawLine();
+                        ConsoleUI.DrawLine(
+                            "BAUARBEITEN FÜR WEITERSPIELEN",
+                            ConsoleColor.Yellow,
+                            true
+                        ); // Weiter spielen ... also bald.
+                        ConsoleUI.DrawLine();
+                        ConsoleUI.DrawLine(
+                            "Beliebige Taste zum Zurückkehren",
+                            ConsoleColor.DarkGray,
+                            true
+                        );
+                        ConsoleUI.DrawFooter();
+
                         Console.ReadKey(true);
                         break;
 
@@ -169,7 +192,6 @@ public class MainMenu
                 }
             }
 
-
             // =========================
             // 8. TEMPORARY TESTING
             // =========================
@@ -177,9 +199,8 @@ public class MainMenu
             // 👻 Debug/Test: Hat sich selectedIndex durch den Tastendruck verändert?
             // Console.WriteLine(selectedIndex);
 
-            // Momentan wird nur EIN Tastendruck verarbeitet.
-            // Danach erreicht Show() sein Ende.
-            // Das Menü bekommt später noch seine Wiederholungslogik.
+            // Nach jedem Tastendruck beginnt die Schleife erneut,
+            // solange menuRunning noch true ist.
         }
     }
 }
