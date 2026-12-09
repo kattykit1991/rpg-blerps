@@ -47,8 +47,16 @@ public static class InteractionSystem
     {
         return tile switch
         {
+            // Oberirdische Interaktionen.
             'H' => true, // Hanno
             'T' => true, // Wartungsluke
+
+            // Unterirdische Interaktionen.
+            'L' => true, // Dampfleck
+            'V' => true, // Hauptventil
+            'U' => true, // Rückweg zur Werkstatt
+
+            // Auf mehreren Karten verwendbar.
             'C' => true, // Truhe
 
             _ => false
@@ -66,7 +74,21 @@ public static class InteractionSystem
         return tile switch
         {
             'H' => "[E] Mit Hanno sprechen",
+
+            'T' when world.Quest.QuestAccepted =>
+                "[E] Wartungsschächte betreten",
+
             'T' => "[E] Wartungsluke untersuchen",
+
+            'L' => "[E] Dampfleck untersuchen",
+
+            'V' when world.Quest.HeatingRepaired =>
+                "[E] Hauptventil überprüfen",
+
+            'V' => "[E] Hauptventil untersuchen",
+
+            'U' => "[E] Zur Werkstatt zurückkehren",
+
             'C' => "[E] Truhe durchsuchen",
 
             _ => ""

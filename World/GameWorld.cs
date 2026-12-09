@@ -4,15 +4,15 @@ public class GameWorld
     // WORLD STATE
     // =========================
 
-    // Auf welchem Karopapier wuseln wir gerade herum?
     public GameMap CurrentMap { get; private set; }
 
-    // Unser frisch erstellter Abenteurer.
     public Character Player { get; }
 
-    // Position unseres kleinen @.
     public int PlayerX { get; private set; }
     public int PlayerY { get; private set; }
+
+    // Unser kleiner Quest-Spickzettel.
+    public QuestState Quest { get; private set; } = new QuestState();
 
     // =========================
     // CONSTRUCTOR
@@ -22,12 +22,56 @@ public class GameWorld
     {
         Player = player;
 
-        // Jedes neue Abenteuer beginnt bei Hanno.
         CurrentMap = HannoStreet.Create();
 
-        // Abenteurer auf den Spawnpunkt setzen.
         PlayerX = CurrentMap.SpawnX;
         PlayerY = CurrentMap.SpawnY;
+    }
+
+    // =========================
+    // RESTORE SAVED WORLD
+    // =========================
+
+    public static GameWorld FromSave(SaveGame save)
+    {
+        // Unseren gespeicherten Abenteurer wiederherstellen.
+        Character character = new Character(
+            save.CharacterName,
+            save.CharacterPath
+        )
+        {
+            Level = save.Level,
+            MaxHealth = save.MaxHealth,
+            Health = save.Health,
+            Experience = save.Experience,
+            Kurante = save.Kurante,
+
+            Inventory = save.Inventory ?? new List<string>()
+        };
+
+        // Die Spielwelt wiederherstellen.
+        GameWorld world = new GameWorld(character);
+
+        GameMap map = save.MapId switch
+        {
+            "hanno_street" => HannoStreet.Create(),
+
+            "maintenance_shafts" => MaintenanceShafts.Create(),
+
+            _ => throw new ArgumentException("Unbekannte Karte!")
+        };
+
+        // Zur gespeicherten Position zurückkehren.
+        world.ChangeMap(
+            map,
+            save.PlayerX,
+            save.PlayerY
+        );
+
+        // Questfortschritt wiederherstellen.
+        world.Quest = save.Quest ?? new QuestState();
+
+        return world;
     }
 
     // =========================
@@ -36,25 +80,23 @@ public class GameWorld
 
     public bool TryMove(int deltaX, int deltaY)
     {
-        // Wo möchten unsere Beinchen hin?
         int newX = PlayerX + deltaX;
         int newY = PlayerY + deltaY;
 
-        // Nicht vom Karopapier herunterfallen!
+        // Nicht aus unserer Welt herauswuseln!
         if (!CurrentMap.IsInside(newX, newY))
         {
             return false;
         }
 
-        // Steht uns etwas im Weg?
         char targetTile = CurrentMap.GetTile(newX, newY);
 
+        // Nicht durch Wände wuseln!
         if (!IsWalkable(targetTile))
         {
             return false;
         }
 
-        // Wuselbewegung erfolgreich!
         PlayerX = newX;
         PlayerY = newY;
 
@@ -62,46 +104,48 @@ public class GameWorld
     }
 
     // =========================
-    // COLLISION
+    // COLLISION CHECK
     // =========================
 
     private bool IsWalkable(char tile)
     {
-        // Auf diesen Tiles dürfen wir herumwuseln.
         return tile switch
         {
-            '.' => true, // Straße
-            'g' => true, // Grünfläche
-            's' => true, // Gehweg
-            'f' => true, // Innenraumboden
-            'D' => true, // Tür
+            '.' => true,
+            'g' => true,
+            's' => true,
+            'f' => true,
+            'D' => true,
 
-            // Alles andere blockiert uns erstmal.
             _ => false
         };
     }
 
     // =========================
-    // MAP TRANSITION
+    // MAP TRANSITIONS
     // =========================
 
-    public void ChangeMap(GameMap newMap, int spawnX, int spawnY)
+    public void ChangeMap(
+        GameMap newMap,
+        int spawnX,
+        int spawnY)
     {
-        // Nicht versehentlich außerhalb der neuen Map landen.
         if (!newMap.IsInside(spawnX, spawnY))
         {
-            throw new ArgumentException("Ungültiger Kartenübergang!");
+            throw new ArgumentException(
+                "Ungültiger Kartenübergang!"
+            );
         }
 
         if (!IsWalkable(newMap.GetTile(spawnX, spawnY)))
         {
-            throw new ArgumentException("Spawnpunkt ist nicht begehbar!");
+            throw new ArgumentException(
+                "Spawnpunkt ist nicht begehbar!"
+            );
         }
 
-        // Altes Karopapier gegen neues austauschen.
         CurrentMap = newMap;
 
-        // Abenteurer auf dem neuen Karopapier platzieren.
         PlayerX = spawnX;
         PlayerY = spawnY;
     }

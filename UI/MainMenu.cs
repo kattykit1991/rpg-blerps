@@ -1,11 +1,11 @@
-public class MainMenu
+public static class MainMenu
 {
+    // =========================
+    // MAIN MENU
+    // =========================
+
     public static void Show()
     {
-        // =========================
-        // 1. VARIABLES
-        // =========================
-
         string[] options =
         {
             "Neues Spiel",
@@ -13,65 +13,35 @@ public class MainMenu
             "Spiel beenden"
         };
 
-        // Welche Menüoption ist gerade ausgewählt?
-        int selectedIndex = 0; // beim Start erstmal "Neues Spiel"
-        bool menuRunning = true; // Menü bleibt offen, bis wir es bewusst schließen
+        int selectedIndex = 0;
+        bool menuRunning = true;
 
-        // Kleiner Array-Spickzettel:
-        // Index 0 = Neues Spiel
-        // Index 1 = Weiterspielen
-        // Index 2 = Spiel beenden
-        // Arrays zählen ab 0, nicht ab 1!
-
-        // =========================
-        // MENU LOOP
-        // =========================
-
-        // Solange das Menü offen ist, alles darin wiederholen.
         while (menuRunning)
         {
-            Console.Clear(); // alte Anzeige weg, sonst stapeln sich die Menüs
-
-            // =========================
-            // 2. TITLE SCREEN
-            // =========================
+            Console.Clear();
 
             ConsoleUI.DrawHeader();
             ConsoleUI.DrawLine();
-
-            ConsoleUI.DrawLine("RPG BLERPS", ConsoleColor.Magenta, true); // bisschen fancy
+            ConsoleUI.DrawLine("RPG BLERPS", ConsoleColor.Magenta, true);
             ConsoleUI.DrawLine("Der Frost in Ader 4-B", ConsoleColor.Cyan, true);
-
             ConsoleUI.DrawLine();
             ConsoleUI.DrawSeparator();
-
-            // =========================
-            // 3. WELCOME SCREEN
-            // =========================
-
             ConsoleUI.DrawLine();
-            ConsoleUI.DrawLine("Willkommen in Aeth'Veara.", ConsoleColor.Cyan, true);
+            ConsoleUI.DrawLine("Willkommen, Abenteurer!", ConsoleColor.Cyan, true);
+            ConsoleUI.DrawLine();
+            ConsoleUI.DrawLine("Was möchtest du tun?", ConsoleColor.White, true);
             ConsoleUI.DrawLine();
 
-            // =========================
-            // 4. MENU DISPLAY
-            // =========================
-
-            ConsoleUI.DrawLine("Bitte wähle deine Aktion:", ConsoleColor.White, true);
-            ConsoleUI.DrawLine();
-
-            // Alle Optionen aus dem Array nacheinander anzeigen.
+            // Unsere Menüoptionen hübschig zeichnen.
             for (int i = 0; i < options.Length; i++)
             {
-                // Ist die Option, die wir gerade anzeigen,
-                // auch die aktuell ausgewählte Option?
                 if (i == selectedIndex)
                 {
                     ConsoleUI.DrawLine(
                         "❯ " + options[i].PadRight(16),
                         ConsoleColor.Cyan,
                         true
-                    ); // HIER BIN ICH
+                    );
                 }
                 else
                 {
@@ -79,14 +49,13 @@ public class MainMenu
                         "  " + options[i].PadRight(16),
                         ConsoleColor.White,
                         true
-                    ); // bisschen Platz statt Pfeil
+                    );
                 }
             }
 
             ConsoleUI.DrawLine();
             ConsoleUI.DrawSeparator();
 
-            // Kleine Steuerungshilfe für unsere Abenteurer.
             ConsoleUI.DrawLine(
                 "[↑↓] Auswählen  [ENTER] Bestätigen  [ESC] Beenden",
                 ConsoleColor.DarkGray,
@@ -95,112 +64,120 @@ public class MainMenu
 
             ConsoleUI.DrawFooter();
 
-            // 👻 FOR-LOOP SPICKZETTEL
-            //
-            // int i = 0          → beim ersten Array-Eintrag anfangen
-            // i < options.Length → solange noch Optionen vorhanden sind
-            // i++                → eins weiter
-            // options[i]         → Text der aktuellen Option holen
-            //
-            // i             = welche Option zeige ich GERADE an?
-            // selectedIndex = welche Option hat der Spieler ausgewählt?
-            //
-            // Sind beide gleich, bekommt die Option den kleinen Pfeil.
-
-            // =========================
-            // 5. KEYBOARD INPUT
-            // =========================
-
-            // Warten, bis der Spieler eine Taste drückt.
             ConsoleKey key = Console.ReadKey(true).Key;
 
-            // ReadKey() = auf einen Tastendruck warten
-            // true      = Taste nicht zusätzlich ins Terminal schreiben
-            // .Key      = welche Taste wars denn jetzt?
-
-            // =========================
-            // 6. MENU NAVIGATION
-            // =========================
-
-            // Pfeiltaste nach unten gedrückt?
-            if (key == ConsoleKey.DownArrow && selectedIndex < options.Length - 1)
+            // Durch unser Menü wuseln.
+            if (key == ConsoleKey.UpArrow)
             {
-                selectedIndex++; // eins weiter nach unten
-            }
+                selectedIndex--;
 
-            // Pfeiltaste nach oben gedrückt?
-            else if (key == ConsoleKey.UpArrow && selectedIndex > 0)
+                if (selectedIndex < 0)
+                {
+                    selectedIndex = options.Length - 1;
+                }
+            }
+            else if (key == ConsoleKey.DownArrow)
             {
-                selectedIndex--; // eins weiter nach oben
-            }
+                selectedIndex++;
 
-            // ESC gedrückt?
+                if (selectedIndex >= options.Length)
+                {
+                    selectedIndex = 0;
+                }
+            }
             else if (key == ConsoleKey.Escape)
             {
-                menuRunning = false; // Menü-Schalter aus, Feierabend :D
+                menuRunning = false;
             }
-
-            // selectedIndex++ ist die Kurzform von:
-            // selectedIndex = selectedIndex + 1;
-            //
-            // Der Pfeil selbst bewegt sich dadurch noch nicht.
-            // Dafür muss das Menü mit dem neuen Index erneut angezeigt werden.
-
-            // =========================
-            // 7. MENU ACTIONS
-            // =========================
-
-            // Entertaste nach unten gedrückt?
-            if (key == ConsoleKey.Enter)
+            else if (key == ConsoleKey.Enter)
             {
-                // 👻 YIPPIE-TEST: Funktioniert die Enter-Abfrage?
-                // Console.WriteLine("YIPPIE xD");
-                // Console.ReadKey(true);
-
                 switch (selectedIndex)
                 {
                     case 0:
-                        CharacterCreation.Show(); // Ab zur Charaktererstellung!
+                        CharacterCreation.Show();
                         break;
 
                     case 1:
-                        // Weiterspielen
-                        Console.Clear(); // Hauptmenü wegwischen.
-
-                        ConsoleUI.DrawHeader();
-                        ConsoleUI.DrawLine();
-                        ConsoleUI.DrawLine(
-                            "BAUARBEITEN FÜR WEITERSPIELEN",
-                            ConsoleColor.Yellow,
-                            true
-                        ); // Weiter spielen ... also bald.
-                        ConsoleUI.DrawLine();
-                        ConsoleUI.DrawLine(
-                            "Beliebige Taste zum Zurückkehren",
-                            ConsoleColor.DarkGray,
-                            true
-                        );
-                        ConsoleUI.DrawFooter();
-
-                        Console.ReadKey(true);
+                        ContinueGame();
                         break;
 
                     case 2:
-                        // Spiel beenden
                         menuRunning = false;
                         break;
                 }
             }
-
-            // =========================
-            // 8. TEMPORARY TESTING
-            // =========================
-
-            // 👻 Debug/Test: Hat sich selectedIndex durch den Tastendruck verändert?
-            // Console.WriteLine(selectedIndex);
-
-            // Nach jedem Tastendruck beginnt die Schleife erneut,
-            // solange menuRunning noch true ist.
         }
+
+        Console.Clear();
+    }
+
+    // =========================
+    // CONTINUE GAME
+    // =========================
+
+    private static void ContinueGame()
+    {
+        // Unseren gespeicherten Abenteurer wieder ausbuddeln!
+        SaveGame? save = SaveGameService.Load();
+
+        if (save == null)
+        {
+            ShowMessage(
+                "KEIN SPIELSTAND",
+                "Es wurde kein lesbarer Spielstand gefunden."
+            );
+
+            return;
+        }
+
+        GameWorld world;
+
+        try
+        {
+            // Die gespeicherte Spielwelt wiederherstellen.
+            world = GameWorld.FromSave(save);
+        }
+        catch (Exception ex)
+        {
+            // Uppsi! Unser Spielstand enthält ungültige Daten.
+            ShowMessage(
+                "LADEFEHLER",
+                ex.Message
+            );
+
+            return;
+        }
+
+        // Unser Abenteuer fortsetzen!
+        Game.Start(world);
+    }
+
+    // =========================
+    // MESSAGE SCREEN
+    // =========================
+
+    private static void ShowMessage(string title, string message)
+    {
+        Console.Clear();
+
+        ConsoleUI.DrawHeader();
+        ConsoleUI.DrawLine();
+        ConsoleUI.DrawLine(title, ConsoleColor.Yellow, true);
+        ConsoleUI.DrawLine();
+        ConsoleUI.DrawSeparator();
+        ConsoleUI.DrawLine();
+        ConsoleUI.DrawLine(message);
+        ConsoleUI.DrawLine();
+        ConsoleUI.DrawSeparator();
+
+        ConsoleUI.DrawLine(
+            "[Beliebige Taste] Zurück",
+            ConsoleColor.DarkGray,
+            true
+        );
+
+        ConsoleUI.DrawFooter();
+
+        Console.ReadKey(true);
     }
 }

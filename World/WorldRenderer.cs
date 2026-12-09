@@ -71,7 +71,7 @@ public static class WorldRenderer
                 {
                     char tile = map.GetTile(x, y);
 
-                    screen.Append(RenderTile(tile, x, y));
+                    screen.Append(RenderTile(tile, x, y, map.Id));
                 }
             }
 
@@ -95,8 +95,12 @@ public static class WorldRenderer
             Dark
         ));
 
+        string description = world.Quest.HeatingRepaired
+            ? "Die Aetherleitungen summen wieder."
+            : map.Description;
+
         screen.AppendLine(Paint(
-            $" {map.Description}",
+            $" {description}".PadRight(80),
             Cream,
             Dark
         ));
@@ -105,14 +109,10 @@ public static class WorldRenderer
         // INTERACTION HINT
         // =========================
 
-        // Gibt es etwas Interessantes in unserer Nähe?
         string interactionHint = InteractionSystem.GetHint(world);
 
-        // Passenden Hinweis anzeigen.
-        // Leere Zeichen überschreiben den alten Hinweis,
-        // wenn unser Abenteurer wieder wegwuselt.
         screen.AppendLine(Paint(
-            $" {interactionHint}".PadRight(70),
+            $" {interactionHint}".PadRight(80),
             Gold,
             Dark
         ));
@@ -120,7 +120,7 @@ public static class WorldRenderer
         screen.AppendLine();
 
         screen.AppendLine(Paint(
-            " [WASD / Pfeile] Bewegen   [E] Interagieren   [ESC] Hauptmenü",
+            " [WASD / Pfeile] Bewegen   [E] Interagieren   [I] Inventar   [P] Speichern   [ESC] Hauptmenü",
             Muted,
             Dark
         ));
@@ -134,12 +134,20 @@ public static class WorldRenderer
     // TILE RENDERING
     // =========================
 
-    private static string RenderTile(char tile, int x, int y)
+    private static string RenderTile(
+        char tile,
+        int x,
+        int y,
+        string mapId)
     {
-        // Ruhige Farben statt Pixelkonfetti! :D
+        bool underground = mapId == "maintenance_shafts";
 
         return tile switch
         {
+            // Unterirdische Steinmauern.
+            '#' when underground =>
+                Paint("▓▓", "91;101;113", "40;46;54"),
+
             // Alte Mauern mit klaren Bronzekonturen.
             '#' => Paint("══", "155;119;83", "65;57;51"),
 
@@ -149,19 +157,22 @@ public static class WorldRenderer
             // Schwere Holztüren.
             'D' => Paint("▥ ", Gold, Wood),
 
-            // Einfacher, festgetretener Erdpfad.
+            // Einfacher Erdpfad.
             '.' => Paint("· ", "115;105;87", "78;70;59"),
 
-            // Bewusst platzierte Schneeflecken.
+            // Schneeflecken.
             's' => Paint("  ", "170;195;208", "139;163;177"),
 
-            // Ruhiger, frostiger Naturboden.
-            // Nur vereinzelt kleine Pflanzen.
+            // Frostiger Naturboden.
             'g' => Paint(
                 (x * 3 + y * 7) % 29 == 0 ? "♣ " : "  ",
                 "108;137;126",
                 "34;49;47"
             ),
+
+            // Kalter Steinboden.
+            'f' when underground =>
+                Paint("· ", "73;86;99", "35;42;51"),
 
             // Warme Holzdielen.
             'f' => Paint("─ ", "110;80;57", "66;47;37"),
@@ -187,6 +198,18 @@ public static class WorldRenderer
             // Übergang zum Marktplatz.
             '>' => Paint("» ", Cyan, "78;70;59"),
 
+            // =========================
+            // UNDERGROUND TILES
+            // =========================
+
+            'P' => Paint("══", Copper, "54;43;36"),
+
+            'L' => Paint("≈≈", "175;225;240", Stone),
+
+            'V' => Paint("⊕ ", Gold, Stone),
+
+            'U' => Paint("▥ ", Cyan, Stone),
+
             // Unbekanntes Tile? Kleiner Fehlerblerp!
             _ => Paint("? ", "255;80;80", Dark)
         };
@@ -198,39 +221,102 @@ public static class WorldRenderer
 
     private static string RenderSidebar(GameWorld world, int row)
     {
+        Character player = world.Player;
+
         string text = row switch
         {
             0 => "  ── ABENTEURER ──",
-            2 => $"  {world.Player.Name}",
-            3 => $"  {world.Player.Path}",
 
-            5 => "  LEBEN",
-            6 => "  Noch nicht verfügbar",
+            2 => $"  {player.Name}",
+            3 => $"  {player.Path}",
+            4 => $"  Level {player.Level}",
 
-            8 => "  ERFAHRUNG",
-            9 => "  Noch nicht verfügbar",
+            6 => "  LEBEN",
+            7 => $"  {CreateBar(player.Health, player.MaxHealth)}",
+            8 => $"  {player.Health}/{player.MaxHealth} HP",
 
-            11 => "  KURANTE",
-            12 => "  Noch nicht verfügbar",
+            10 => "  ERFAHRUNG",
+            11 => $"  {CreateBar(player.Experience, 100)}",
+            12 => $"  {player.Experience}/100 XP",
 
-            14 => "  ── STEUERUNG ──",
-            16 => "  WASD / Pfeiltasten",
-            17 => "  Bewegen",
-            18 => "  E - Interagieren",
-            19 => "  ESC - Hauptmenü",
+            14 => $"  KURANTE: {player.Kurante}",
+
+            16 => "  ── INVENTAR ──",
+
+            // Die ersten vier Gegenstände unseres Rucksacks.
+            17 => GetInventoryLine(player, 0),
+            18 => GetInventoryLine(player, 1),
+            19 => GetInventoryLine(player, 2),
+            20 => GetInventoryLine(player, 3),
 
             _ => ""
         };
 
         string color = row switch
         {
-            0 or 14 => Gold,
+            0 or 16 => Gold,
             2 => Cyan,
-            5 or 8 or 11 => Copper,
+            6 or 10 => Copper,
+            7 => "210;100;110",
+            11 => Cyan,
+            14 => Gold,
             _ => Cream
         };
 
+        // Lange Texte dürfen unsere Sidebar nicht sprengen.
+        if (text.Length > 32)
+        {
+            text = text.Substring(0, 29) + "...";
+        }
+
         return Paint(text.PadRight(32), color, Dark);
+    }
+
+    // =========================
+    // INVENTORY DISPLAY
+    // =========================
+
+    private static string GetInventoryLine(
+        Character player,
+        int index)
+    {
+        if (index < player.Inventory.Count)
+        {
+            return $"  • {player.Inventory[index]}";
+        }
+
+        if (index == 0)
+        {
+            return "  (Leer)";
+        }
+
+        return "";
+    }
+
+    // =========================
+    // PROGRESS BAR
+    // =========================
+
+    private static string CreateBar(int current, int maximum)
+    {
+        // Unsere kleinen Lebens- und Erfahrungsbalken.
+        const int barWidth = 20;
+
+        if (maximum <= 0)
+        {
+            return new string('░', barWidth);
+        }
+
+        double percentage = (double)current / maximum;
+
+        int filled = Math.Clamp(
+            (int)(percentage * barWidth),
+            0,
+            barWidth
+        );
+
+        return new string('█', filled)
+             + new string('░', barWidth - filled);
     }
 
     // =========================
@@ -242,13 +328,10 @@ public static class WorldRenderer
         string foreground,
         string background)
     {
-        // Vordergrundfarbe setzen.
         string fg = $"\u001b[38;2;{foreground}m";
 
-        // Hintergrundfarbe setzen.
         string bg = $"\u001b[48;2;{background}m";
 
-        // Text einfärben und danach Farben zurücksetzen.
         return $"{fg}{bg}{text}{Reset}";
     }
 }
